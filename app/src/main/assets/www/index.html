@@ -381,6 +381,157 @@ nav.bnav button.on svg{stroke-width:2.3}
     animation-duration:.01ms!important;transition-duration:.01ms!important;
   }
 }
+
+/* Profile, Account & Settings */
+.avatar-btn{
+  width:40px;height:40px;border-radius:999px;border:2px solid var(--card);
+  background:linear-gradient(135deg,#0d9668,#065f46);color:#fff;
+  display:grid;place-items:center;flex:none;font-size:14px;font-weight:700;
+  box-shadow:0 4px 12px -4px rgba(6,78,59,0.4);padding:0;overflow:hidden;
+}
+.avatar-btn svg{width:19px;height:19px}
+.avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-head{
+  display:flex;align-items:center;gap:14px;padding:6px 2px 16px;
+}
+.profile-av-wrap{
+  position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer;
+}
+.profile-avatar-lg{
+  width:64px;height:64px;border-radius:999px;flex:none;
+  background:linear-gradient(135deg,#0ea87c,#065f46);color:#fff;
+  display:grid;place-items:center;font-size:22px;font-weight:800;
+  box-shadow:0 8px 20px -8px rgba(6,78,59,0.5);overflow:hidden;
+}
+.profile-avatar-lg img{width:100%;height:100%;object-fit:cover;display:block}
+.av-cam-badge{
+  position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;
+  border-radius:999px;background:var(--card);color:var(--accent);
+  border:2px solid var(--bg);display:grid;place-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.18);
+}
+.av-cam-badge svg{width:13px;height:13px}
+.pic-editor{
+  display:flex;align-items:center;gap:14px;padding:10px 0 6px;
+}
+.pic-editor-btns{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.pic-editor-btns .btn{min-height:38px;padding:7px 12px;font-size:13px}
+.profile-meta{flex:1;min-width:0}
+.profile-name{font-size:19px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-sub{font-size:12.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-local{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+  padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);
+  font-size:11px;font-weight:700;
+}
+.setting-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:4px 14px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.setting-row{
+  width:100%;border:0;background:none;color:var(--ink);text-align:left;
+  display:flex;align-items:center;gap:12px;padding:12px 0;
+  border-top:1px solid var(--line);
+}
+.setting-row:first-child{border-top:0}
+.setting-ico{
+  width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--accent);
+  display:grid;place-items:center;flex:none;
+}
+.setting-ico svg{width:18px;height:18px}
+.setting-ico.warn{background:var(--spend-soft);color:var(--spend)}
+.setting-mid{flex:1;min-width:0}
+.setting-title{font-size:14.5px;font-weight:600;color:var(--ink)}
+.setting-desc{font-size:12px;color:var(--mute);margin-top:1px}
+.setting-val{font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.setting-chev{width:16px;height:16px;color:var(--mute);flex:none}
+.theme-seg{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  background:var(--soft-2);padding:4px;border-radius:12px;margin:6px 0 4px;
+}
+.theme-seg button{
+  border:0;background:none;color:var(--mute);padding:8px 6px;
+  border-radius:9px;font-size:12.5px;font-weight:600;
+}
+.theme-seg button.on{
+  background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+.info-note{
+  background:var(--soft);border:1px solid var(--line);border-radius:16px;
+  padding:13px 14px;font-size:12.5px;line-height:1.45;color:var(--ink);
+  margin-bottom:14px;
+}
+.info-note b{display:block;font-size:13px;margin-bottom:3px}
+.info-note p{margin:0 0 8px;color:var(--mute)}
+.info-note p:last-child{margin-bottom:0}
+.acc-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:14px;margin-bottom:8px;
+  background:var(--bg);cursor:pointer;
+}
+.acc-item.on{border-color:var(--accent);background:var(--soft)}
+.acc-av{
+  width:38px;height:38px;border-radius:999px;flex:none;
+  background:linear-gradient(135deg,#0d9668,#065f46);color:#fff;
+  display:grid;place-items:center;font-size:13.5px;font-weight:700;overflow:hidden;
+}
+.acc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.btn-logout{
+  width:100%;border:0;border-radius:14px;padding:13px;font-weight:700;font-size:14px;
+  background:var(--soft);color:var(--accent);display:flex;align-items:center;
+  justify-content:center;gap:8px;margin-top:4px;
+}
+.btn-logout svg{width:17px;height:17px}
+
+/* PIN Lock Overlay */
+.pin-overlay{
+  position:fixed;inset:0;z-index:90;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 24px calc(24px + env(safe-area-inset-bottom,0px));
+}
+.pin-overlay[hidden]{display:none}
+.pin-title{font-size:20px;font-weight:700;margin:14px 0 4px;letter-spacing:-0.02em}
+.pin-sub{font-size:13px;color:var(--mute);margin:0 0 22px;text-align:center}
+.pin-dots{display:flex;gap:14px;margin-bottom:10px}
+.pin-dots i{
+  width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);
+  background:transparent;transition:background .12s ease,transform .12s ease;
+}
+.pin-dots i.f{background:var(--accent);transform:scale(1.1)}
+.pin-dots.bad{animation:pinShake .32s ease}
+@keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pin-err{font-size:12.5px;color:var(--spend);min-height:18px;margin-bottom:14px}
+.pin-pad{
+  display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;
+}
+.pin-key{
+  height:62px;border-radius:18px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:22px;font-weight:600;display:grid;place-items:center;
+  box-shadow:var(--shadow);
+}
+.pin-key:active{transform:scale(0.95);background:var(--soft)}
+.pin-key.alt{font-size:13px;font-weight:600;color:var(--mute);background:transparent;border-color:transparent;box-shadow:none}
+.pin-key.bio{color:var(--accent)}
+.pin-key svg{width:24px;height:24px}
+.bio-only-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-width:228px;border:0;border-radius:16px;padding:15px 22px;
+  background:linear-gradient(135deg,#0d9668,#065f46);color:#fff;
+  font-size:15px;font-weight:700;box-shadow:0 12px 24px -10px rgba(6,78,59,0.5);
+}
+.bio-only-btn svg{width:22px;height:22px}
+.bio-box{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 13px;border-radius:14px;border:1px solid var(--line);
+  background:var(--soft-2);margin:6px 0 12px;
+}
+.bio-box-txt{flex:1;min-width:0}
+.bio-box-txt b{display:block;font-size:13.5px;color:var(--ink)}
+.bio-box-txt small{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.35}
+.pin-switch-link{
+  margin-top:18px;border:0;background:none;color:var(--mute);
+  font-size:13px;font-weight:600;padding:8px 12px;
+}
 </style>
 </head>
 <body>
@@ -403,6 +554,9 @@ nav.bnav button.on svg{stroke-width:2.3}
   <h2 class="splash-title">Pocket Ledger</h2>
   <p class="splash-sub">Track every peso</p>
 </div>
+
+<div class="pin-overlay" id="pinLock" hidden></div>
+<input id="importJson" type="file" accept=".json,application/json" onchange="handleImportJson(this)" hidden>
 
 <main id="view"></main>
 
@@ -453,7 +607,7 @@ const DEFAULT_CATS=[
     sp.classList.add("hide");
     const v=document.getElementById("view");
     if(v)v.classList.add("app-enter");
-    setTimeout(()=>sp.remove(),520);
+    setTimeout(()=>{sp.remove();if(window.__onSplashDone)window.__onSplashDone()},520);
   }
   sp.addEventListener("click",dismiss);
   const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -463,6 +617,9 @@ const DEFAULT_CATS=[
 let accs=[],txs=[],cats=[],budget=0,hideBal=false,tab="home";
 let statsPeriod="month",selectedPieCat=null,barMonths=6,selectedMonthKey=null,lastPieGroups=[];
 let histFilter="all",histQuery="",showSearch=false;
+let profiles=[],activeProfileId="default",themeMode="system";
+let appLocked=false,pinInput="",pinError="",pendingImportData=null;
+let webBioAvailable=false,editPhotoDraft=null,pendingBioAction=null,splashFinished=false;
 let uid=null,db=null;
 
 const $=s=>document.querySelector(s);
@@ -488,9 +645,190 @@ function catIconSvg(name){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>';
 }
 
-/* ---------- storage ---------- */
-function lsGet(){try{return JSON.parse(localStorage.getItem("pl")||"{}")}catch(e){return {}}}
-function lsSet(){try{localStorage.setItem("pl",JSON.stringify({accs,txs,cats,budget,hideBal}))}catch(e){}}
+/* ---------- storage & profiles ---------- */
+function dataKey(id){return "pl_data_"+(id||activeProfileId||"default")}
+function lsGet(id){
+  try{
+    const k=dataKey(id);
+    const raw=localStorage.getItem(k);
+    if(raw)return JSON.parse(raw);
+    if((id||activeProfileId)==="default"){
+      const legacy=localStorage.getItem("pl");
+      if(legacy){
+        localStorage.setItem(k,legacy);
+        return JSON.parse(legacy);
+      }
+    }
+    return {};
+  }catch(e){return {}}
+}
+function lsSet(){
+  try{
+    localStorage.setItem(dataKey(activeProfileId),JSON.stringify({accs,txs,cats,budget,hideBal}));
+    if(activeProfileId==="default")localStorage.setItem("pl",JSON.stringify({accs,txs,cats,budget,hideBal}));
+  }catch(e){}
+}
+function photoKey(id){return "pl_photo_"+(id||activeProfileId||"default")}
+function profilePhoto(id){try{return localStorage.getItem(photoKey(id))||""}catch(e){return ""}}
+function setProfilePhoto(id,dataUrl){
+  try{
+    if(dataUrl)localStorage.setItem(photoKey(id),dataUrl);
+    else localStorage.removeItem(photoKey(id));
+  }catch(e){}
+}
+function avatarHtml(p,usePersonIcon){
+  const ph=profilePhoto(p.id);
+  if(ph)return '<img src="'+esc(ph)+'" alt="">';
+  const ini=initials(p.name);
+  if(ini)return esc(ini);
+  if(usePersonIcon)return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>';
+  return "PL";
+}
+function fingerprintSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>';
+}
+function loadProfiles(){
+  try{
+    const raw=JSON.parse(localStorage.getItem("pl_profiles")||"null");
+    if(Array.isArray(raw)&&raw.length){
+      profiles=raw.map(p=>({
+        id:String(p.id||"default"),
+        name:String(p.name||""),
+        email:String(p.email||""),
+        pinHash:String(p.pinHash||""),
+        bioEnabled:Boolean(p.bioEnabled),
+        bioCredId:String(p.bioCredId||"")
+      }));
+    }else{
+      profiles=[{id:"default",name:"",email:"",pinHash:"",bioEnabled:false,bioCredId:""}];
+      localStorage.setItem("pl_profiles",JSON.stringify(profiles));
+    }
+    const aid=localStorage.getItem("pl_active_profile");
+    activeProfileId=(aid&&profiles.some(p=>p.id===aid))?aid:profiles[0].id;
+    const th=localStorage.getItem("pl_theme");
+    themeMode=(th==="light"||th==="dark"||th==="system")?th:"system";
+  }catch(e){
+    profiles=[{id:"default",name:"",email:"",pinHash:"",bioEnabled:false,bioCredId:""}];
+    activeProfileId="default";
+    themeMode="system";
+  }
+}
+function saveProfiles(){
+  try{
+    localStorage.setItem("pl_profiles",JSON.stringify(profiles));
+    localStorage.setItem("pl_active_profile",activeProfileId);
+  }catch(e){}
+}
+function activeProfile(){
+  return profiles.find(p=>p.id===activeProfileId)||profiles[0]||{id:"default",name:"",email:"",pinHash:"",bioEnabled:false,bioCredId:""};
+}
+function isProfileLocked(p){return Boolean(p&&(p.pinHash||p.bioEnabled))}
+function lockModeLabel(p){
+  if(p.pinHash&&p.bioEnabled)return "PIN + Bio";
+  if(p.bioEnabled)return "Biometrics";
+  if(p.pinHash)return "PIN";
+  return "Off";
+}
+function initials(name){
+  const parts=String(name||"").trim().split(/\s+/).filter(Boolean);
+  if(!parts.length)return "";
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+function hashPin(id,pin){
+  const s=String(id||"default")+":"+String(pin||"")+":pl_v2";
+  let h=2166136261;
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  return (h>>>0).toString(16);
+}
+function isNativeBio(){
+  try{return Boolean(window.AndroidBiometric&&window.AndroidBiometric.isAvailable())}catch(e){return false}
+}
+function isNativeBioCred(){
+  try{return Boolean(window.AndroidBiometric&&window.AndroidBiometric.canUseDeviceCredential&&window.AndroidBiometric.canUseDeviceCredential())}catch(e){return false}
+}
+function bioType(){
+  if(isNativeBio())return "native";
+  if(webBioAvailable)return "web";
+  return "none";
+}
+function b64uEnc(buf){
+  const b=new Uint8Array(buf);let s="";
+  for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64uDec(str){
+  const s=String(str||"").replace(/-/g,"+").replace(/_/g,"/");
+  const pad=s+"=".repeat((4-s.length%4)%4);
+  const bin=atob(pad);const out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+async function detectWebBio(){
+  try{
+    if(window.isSecureContext&&window.PublicKeyCredential&&typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable==="function"){
+      webBioAvailable=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+    }
+  }catch(e){webBioAvailable=false}
+}
+window.__onBiometricResult=function(ok,msg){
+  const action=pendingBioAction;
+  pendingBioAction=null;
+  if(action==="enable"){
+    const p=activeProfile();
+    if(ok){
+      p.bioEnabled=true;
+      saveProfiles();
+      const eb=$("#bioErr");if(eb){eb.style.color="var(--accent)";eb.textContent="Biometric unlock enabled."}
+      openPinSettings();
+      render();
+    }else{
+      const eb=$("#bioErr");if(eb){eb.style.color="var(--spend)";eb.textContent=msg||"Could not enable biometrics."}
+    }
+    return;
+  }
+  if(action==="unlock"){
+    if(ok){
+      appLocked=false;pinInput="";pinError="";
+      renderPinLock();
+    }else{
+      pinError=msg&&!/cancel/i.test(msg)?msg:"Tap biometrics to retry"+(activeProfile().pinHash?" or enter your PIN.":"");
+      renderPinLock();
+    }
+  }
+};
+window.__onSplashDone=function(){
+  splashFinished=true;
+  if(appLocked&&activeProfile().bioEnabled){
+    setTimeout(()=>promptBiometricUnlock(),180);
+  }
+};
+function applyTheme(mode){
+  themeMode=(mode==="light"||mode==="dark")?mode:"system";
+  try{localStorage.setItem("pl_theme",themeMode)}catch(e){}
+  if(themeMode==="system")document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.dataset.theme=themeMode;
+}
+function loadCurrentProfileState(){
+  const l=lsGet(activeProfileId);
+  accs=Array.isArray(l.accs)?l.accs:[];
+  txs=Array.isArray(l.txs)?l.txs:[];
+  cats=normalizeCats(l.cats);
+  budget=Number(l.budget)||0;
+  hideBal=Boolean(l.hideBal);
+  selectedPieCat=null;selectedMonthKey=null;histQuery="";
+}
+function switchProfile(id,skipLock){
+  if(!profiles.some(p=>p.id===id))return;
+  activeProfileId=id;saveProfiles();
+  loadCurrentProfileState();
+  const prof=activeProfile();
+  appLocked=!skipLock&&isProfileLocked(prof);
+  pinInput="";pinError="";
+  renderPinLock();
+  tab="home";close_();render();
+  if(appLocked&&prof.bioEnabled&&splashFinished)setTimeout(()=>promptBiometricUnlock(),220);
+}
 function colRef(k){return db.collection("data/users/"+uid+(k==="accs"?"":"/lists/tx"))}
 function normalizeCats(raw){
   if(!Array.isArray(raw)||!raw.length)return DEFAULT_CATS.map(c=>({...c}));
@@ -518,26 +856,9 @@ async function del(k,id){
   lsSet();render();
 }
 
-(async()=>{
-  const l=lsGet();
-  accs=l.accs||[];txs=l.txs||[];cats=normalizeCats(l.cats);
-  budget=Number(l.budget)||0;hideBal=Boolean(l.hideBal);
-  render();
-  try{
-    if(!window.claude)return;
-    const u=await claude.use("user");uid=u?await u.id():null;
-    db=await claude.use("db");
-    if(db&&uid){
-      accs=[];txs=[];
-      colRef("accs").onSnapshot(s=>{accs=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
-      colRef("tx").onSnapshot(s=>{txs=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
-    }
-  }catch(e){db=null}
-})();
-
 /* ---------- derived numbers ---------- */
-const bal=id=>txs.filter(t=>t.type==="deposit"&&t.acc===id).reduce((s,t)=>s+t.amount,0);
-const sorted=()=>[...txs].sort((a,b)=>b.ts-a.ts);
+function bal(id){return txs.filter(t=>t.type==="deposit"&&t.acc===id).reduce((s,t)=>s+t.amount,0)}
+function sorted(){return [...txs].sort((a,b)=>b.ts-a.ts)}
 function sums(){
   const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
   let today=0,month=0,saved=0;
@@ -674,15 +995,14 @@ function renderHome(v,s){
   const eyeSvg=hideBal
     ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.8 21.8 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19M1 1l22 22"/></svg>'
     :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const prof=activeProfile();
   v.innerHTML=`
     <div class="topbar">
       <div class="topbar-left">
-        <div class="greet">${greeting()}</div>
-        <h1 class="page-title">Pocket Ledger</h1>
+        <div class="greet">${greeting()}${prof.name?",":""}</div>
+        <h1 class="page-title">${prof.name?esc(prof.name):"Pocket Ledger"}</h1>
       </div>
-      <button type="button" class="icon-btn" onclick="openExport()" title="Export to Sheets" aria-label="Export to Sheets">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-      </button>
+      <button type="button" class="avatar-btn" onclick="tab='profile';render();window.scrollTo(0,0)" title="Profile & Settings" aria-label="Profile and settings">${avatarHtml(prof,true)}</button>
     </div>
 
     <div class="hero-card">
@@ -943,6 +1263,135 @@ function onHistSearch(inp){
   if(next){next.focus();try{next.setSelectionRange(pos,pos)}catch(e){}}
 }
 
+function renderProfile(v,s){
+  const prof=activeProfile();
+  const dispName=prof.name||"Local Account";
+  const chev='<svg class="setting-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+  const netRate=s.saved>0?Math.max(0,Math.min(100,Math.round(((s.saved-s.month)/s.saved)*100))):0;
+  v.innerHTML=`
+    <div class="topbar">
+      <button type="button" class="icon-btn" onclick="tab='home';render();window.scrollTo(0,0)" aria-label="Back to Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="topbar-left" style="flex:1;padding-left:6px"><h1 class="page-title">Profile</h1></div>
+      <button type="button" class="btn sm alt" onclick="openNewProfile()">+ Account</button>
+    </div>
+
+    <div class="profile-head">
+      <button type="button" class="profile-av-wrap" onclick="openProfileEdit()" aria-label="Change profile picture">
+        <div class="profile-avatar-lg">${avatarHtml(prof,false)}</div>
+        <span class="av-cam-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      </button>
+      <div class="profile-meta">
+        <div class="profile-name">${esc(dispName)}</div>
+        <div class="profile-sub">${prof.email?esc(prof.email):"Stored privately on this device"}</div>
+        <span class="badge-local">● On-device profile · ${profiles.length} ${profiles.length===1?"account":"accounts"}</span>
+      </div>
+    </div>
+
+    <div class="hero-card" style="padding:16px 18px">
+      <div class="hero-top">
+        <span class="hero-label">Ledger Snapshot</span>
+        <span class="hero-pill">${txs.length} records</span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1;margin-top:8px">
+        <div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em">${s.saved>0?netRate+"% kept":"Ready"}</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.82);margin-top:2px">${accs.length} savings ${accs.length===1?"goal":"goals"} · ${cats.length} categories</div>
+        </div>
+        <button type="button" class="eye-btn" style="width:auto;padding:0 12px;font-size:12px;font-weight:600" onclick="openProfileEdit()">Edit</button>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <button type="button" class="setting-row" onclick="openProfileEdit()">
+        <span class="setting-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+        <span class="setting-mid">
+          <div class="setting-title">Personal information</div>
+          <div class="setting-desc">Display name and optional email</div>
+        </span>
+        ${chev}
+      </button>
+      <button type="button" class="setting-row" onclick="openSwitchProfile()">
+        <span class="setting-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="setting-mid">
+          <div class="setting-title">Switch or create account</div>
+          <div class="setting-desc">Separate data per person or wallet</div>
+        </span>
+        <span class="setting-val">${profiles.length}</span>
+        ${chev}
+      </button>
+      <button type="button" class="setting-row" onclick="openPinSettings()">
+        <span class="setting-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span class="setting-mid">
+          <div class="setting-title">App lock (Biometrics &amp; PIN)</div>
+          <div class="setting-desc">${isProfileLocked(prof)?"Protected when opening this profile":"Add fingerprint, face unlock, or a 4-digit PIN"}</div>
+        </span>
+        <span class="setting-val">${lockModeLabel(prof)}</span>
+        ${chev}
+      </button>
+    </div>
+
+    <div class="setting-card" style="padding:12px 14px">
+      <div class="setting-title" style="margin-bottom:4px">Appearance</div>
+      <div class="theme-seg">
+        <button type="button" class="${themeMode==="system"?"on":""}" onclick="applyTheme('system');render()">System</button>
+        <button type="button" class="${themeMode==="light"?"on":""}" onclick="applyTheme('light');render()">Light</button>
+        <button type="button" class="${themeMode==="dark"?"on":""}" onclick="applyTheme('dark');render()">Dark</button>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <button type="button" class="setting-row" onclick="openExport()">
+        <span class="setting-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+        <span class="setting-mid">
+          <div class="setting-title">Export to Google Sheets / CSV</div>
+          <div class="setting-desc">Copy TSV rows or download spreadsheet</div>
+        </span>
+        ${chev}
+      </button>
+      <button type="button" class="setting-row" onclick="exportBackupJson()">
+        <span class="setting-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+        <span class="setting-mid">
+          <div class="setting-title">Download JSON backup</div>
+          <div class="setting-desc">Save transactions, goals &amp; categories</div>
+        </span>
+        ${chev}
+      </button>
+      <button type="button" class="setting-row" onclick="$('#importJson').click()">
+        <span class="setting-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span>
+        <span class="setting-mid">
+          <div class="setting-title">Restore JSON backup</div>
+          <div class="setting-desc">Import a saved Pocket Ledger backup</div>
+        </span>
+        ${chev}
+      </button>
+      <button type="button" class="setting-row" onclick="openPlayInfo()">
+        <span class="setting-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+        <span class="setting-mid">
+          <div class="setting-title">Cloud Sync &amp; Google Play</div>
+          <div class="setting-desc">How Google Sign-In &amp; Play publishing work</div>
+        </span>
+        ${chev}
+      </button>
+    </div>
+
+    <div class="info-note">
+      <b>Private local accounts</b>
+      <p>Your profiles live right on this device and work offline. Use JSON backup to move your data to a new phone.</p>
+    </div>
+
+    ${isProfileLocked(prof)?`<button type="button" class="btn-logout" onclick="lockNow()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Lock app</span>
+    </button>`:""}
+    <button type="button" class="btn-logout" onclick="openSwitchProfile()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      <span>Switch account</span>
+    </button>
+  `;
+}
+
 function render(){
   const s=sums(),v=$("#view");
   document.querySelectorAll("nav.bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
@@ -950,6 +1399,7 @@ function render(){
   else if(tab==="stats")renderStats(v);
   else if(tab==="goals")renderGoals(v,s);
   else if(tab==="cats")renderCats(v);
+  else if(tab==="profile")renderProfile(v,s);
   else renderHist(v);
 }
 
@@ -1132,10 +1582,426 @@ function showImg(ev,id){
   open_(`<img src="${esc(t.img)}" alt="" style="width:100%;border-radius:14px"><div style="margin:10px 0;font-size:13px;color:var(--mute)">${esc(t.item||"")} ${t.place?"· "+esc(t.place):""}</div><div class="acts"><button class="btn alt" onclick="close_()">Close</button></div>`);
 }
 
+/* ---------- profile, photo, PIN, biometrics & JSON backup sheets ---------- */
+function renderEditPicPreview(){
+  const box=$("#editAvPrev");if(!box)return;
+  const nm=$("#pname")?$("#pname").value:activeProfile().name;
+  box.innerHTML=editPhotoDraft
+    ? '<img src="'+esc(editPhotoDraft)+'" alt="">'
+    : esc(initials(nm)||"PL");
+  const rm=$("#rmPicBtn");if(rm)rm.hidden=!editPhotoDraft;
+}
+function pickProfilePhoto(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const fr=new FileReader();
+  fr.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const side=Math.min(im.width,im.height);
+      const sx=(im.width-side)/2,sy=(im.height-side)/2;
+      const c=document.createElement("canvas");
+      c.width=256;c.height=256;
+      c.getContext("2d").drawImage(im,sx,sy,side,side,0,0,256,256);
+      let q=0.78,d=c.toDataURL("image/jpeg",q);
+      while(d.length>55000&&q>0.32){q-=0.1;d=c.toDataURL("image/jpeg",q)}
+      editPhotoDraft=d;
+      renderEditPicPreview();
+      const er=$("#e");if(er)er.textContent="";
+    };
+    im.onerror=()=>{const er=$("#e");if(er)er.textContent="Couldn’t read that photo."};
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(f);inp.value="";
+}
+function removeDraftPhoto(){
+  editPhotoDraft="";
+  renderEditPicPreview();
+}
+function openProfileEdit(){
+  const p=activeProfile();
+  editPhotoDraft=profilePhoto(p.id);
+  open_(`<h2>Edit profile</h2>
+  <label style="margin-top:4px">Profile picture</label>
+  <input id="pfCam" type="file" accept="image/*" capture="user" onchange="pickProfilePhoto(this)" hidden>
+  <input id="pfGal" type="file" accept="image/*" onchange="pickProfilePhoto(this)" hidden>
+  <div class="pic-editor">
+    <div class="profile-avatar-lg" id="editAvPrev">${editPhotoDraft?'<img src="'+esc(editPhotoDraft)+'" alt="">':esc(initials(p.name)||"PL")}</div>
+    <div class="pic-editor-btns">
+      <button type="button" class="btn alt" onclick="$('#pfCam').click()">Camera</button>
+      <button type="button" class="btn alt" onclick="$('#pfGal').click()">Gallery</button>
+      <button type="button" class="btn ghost" id="rmPicBtn" onclick="removeDraftPhoto()"${editPhotoDraft?"":" hidden"}>Remove</button>
+    </div>
+  </div>
+  <label>Display name</label>
+  <input id="pname" placeholder="e.g. Ayesha" value="${esc(p.name)}" maxlength="32" oninput="if(!editPhotoDraft)renderEditPicPreview()">
+  <label>Email (optional, for your label)</label>
+  <input id="pemail" type="email" placeholder="you@example.com" value="${esc(p.email)}" maxlength="64">
+  <div class="err" id="e"></div>
+  <div class="acts"><button class="btn alt" onclick="close_()">Cancel</button><button class="btn" onclick="saveProfileEdit()">Save</button></div>`);
+}
+function saveProfileEdit(){
+  const p=activeProfile();
+  p.name=$("#pname").value.trim();
+  p.email=$("#pemail").value.trim();
+  if(editPhotoDraft!==null)setProfilePhoto(p.id,editPhotoDraft);
+  editPhotoDraft=null;
+  saveProfiles();close_();render();
+}
+function openNewProfile(){
+  open_(`<h2>Create local account</h2>
+  <div style="font-size:13px;color:var(--mute);margin-bottom:4px">Creates a separate wallet on this device with its own expenses, goals, and categories.</div>
+  <label>Name</label>
+  <input id="npname" placeholder="e.g. Personal, Business, Mom" maxlength="32">
+  <label>Email (optional)</label>
+  <input id="npemail" type="email" placeholder="you@example.com" maxlength="64">
+  <label>4-digit PIN (optional)</label>
+  <input id="nppin" type="password" inputmode="numeric" maxlength="4" placeholder="Leave blank for no lock">
+  <div class="err" id="e"></div>
+  <div class="acts"><button class="btn alt" onclick="close_()">Cancel</button><button class="btn" onclick="createProfile()">Create</button></div>`);
+  setTimeout(()=>$("#npname").focus(),50);
+}
+function createProfile(){
+  const name=$("#npname").value.trim();
+  const email=$("#npemail").value.trim();
+  const pin=$("#nppin").value.trim();
+  if(!name){$("#e").textContent="Enter a name for this account.";return}
+  if(pin&&!/^\d{4}$/.test(pin)){$("#e").textContent="PIN must be exactly 4 digits.";return}
+  const id="p"+Date.now()+Math.random().toString(36).slice(2,5);
+  profiles.push({id,name,email,pinHash:pin?hashPin(id,pin):"",bioEnabled:false,bioCredId:""});
+  activeProfileId=id;
+  saveProfiles();
+  accs=[];txs=[];cats=DEFAULT_CATS.map(c=>({...c}));budget=0;hideBal=false;
+  lsSet();
+  appLocked=false;
+  close_();tab="home";render();
+}
+function openSwitchProfile(){
+  const items=profiles.map(p=>{
+    const isOn=p.id===activeProfileId;
+    const delBtn=profiles.length>1?`<button type="button" class="btn ghost" onclick="event.stopPropagation();armDelProfile(this,'${esc(p.id)}')">✕</button>`:"";
+    const lockTag=isProfileLocked(p)?" · "+lockModeLabel(p)+" locked":"";
+    return `<div class="acc-item${isOn?" on":""}" onclick="switchProfile('${esc(p.id)}')">
+      <div class="acc-av">${avatarHtml(p,false)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="tx-title">${esc(p.name||"Local Account")}${isOn?" (active)":""}</div>
+        <div class="tx-sub">${p.email?esc(p.email):"On-device wallet"}${lockTag}</div>
+      </div>
+      ${delBtn}
+    </div>`;
+  }).join("");
+  open_(`<h2>Accounts on this device</h2>
+  <div style="margin:10px 0 12px">${items}</div>
+  <div class="acts">
+    <button class="btn alt" onclick="close_()">Close</button>
+    <button class="btn" onclick="openNewProfile()">+ New account</button>
+  </div>`);
+}
+function armDelProfile(btn,id){
+  if(profiles.length<=1)return;
+  if(btn.dataset.arm){
+    profiles=profiles.filter(p=>p.id!==id);
+    try{localStorage.removeItem(dataKey(id));localStorage.removeItem("pl_last_"+id);localStorage.removeItem(photoKey(id))}catch(e){}
+    if(activeProfileId===id){
+      activeProfileId=profiles[0].id;
+      loadCurrentProfileState();
+    }
+    saveProfiles();
+    openSwitchProfile();
+    render();
+    return;
+  }
+  btn.dataset.arm=1;btn.style.color="var(--spend)";btn.textContent="Delete";
+  setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.style.color="";btn.textContent="✕"}},3000);
+}
+function openPinSettings(){
+  const p=activeProfile();
+  const bt=bioType();
+  const bioDesc=p.bioEnabled
+    ? "Fingerprint or face unlock is active for this profile."
+    : bt==="native"
+      ? "Use your phone’s fingerprint or face unlock."
+      : bt==="web"
+        ? "Use this device’s fingerprint, Face ID, or screen lock."
+        : "Available inside the updated Android APK or HTTPS browsers with biometrics.";
+  const bioBtnLabel=p.bioEnabled?"Turn off":"Enable";
+  const bioBtnCls=p.bioEnabled?"btn sm alt":"btn sm";
+  open_(`<h2>App lock</h2>
+  <div class="bio-box">
+    <div class="bio-box-txt">
+      <b>Biometric unlock</b>
+      <small>${bioDesc}</small>
+    </div>
+    <button type="button" class="${bioBtnCls}" onclick="toggleBioLock()">${bioBtnLabel}</button>
+  </div>
+  <div class="err" id="bioErr" style="margin:-4px 0 6px"></div>
+
+  <label style="margin-top:6px">${p.pinHash?"Change 4-digit PIN (optional backup)":"4-digit PIN (optional)"}</label>
+  <input id="pin1" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+  <label>Confirm PIN</label>
+  <input id="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+  <div class="err" id="e"></div>
+  <div class="acts">
+    ${p.pinHash?'<button class="btn spend" onclick="removePin()">Remove PIN</button>':'<button class="btn alt" onclick="close_()">Close</button>'}
+    <button class="btn" onclick="savePin()">Save PIN</button>
+  </div>`);
+}
+async function toggleBioLock(){
+  const p=activeProfile();
+  const eb=$("#bioErr");
+  if(p.bioEnabled){
+    p.bioEnabled=false;p.bioCredId="";
+    saveProfiles();
+    if(!p.pinHash){appLocked=false;renderPinLock()}
+    openPinSettings();render();
+    return;
+  }
+  const bt=bioType();
+  if(bt==="native"){
+    pendingBioAction="enable";
+    const allowCred=!p.pinHash&&isNativeBioCred();
+    window.AndroidBiometric.authenticate("Enable biometric unlock","Confirm your fingerprint or face",allowCred);
+    return;
+  }
+  if(bt==="web"){
+    try{
+      const chal=new Uint8Array(32);
+      crypto.getRandomValues(chal);
+      const uidBytes=new TextEncoder().encode(p.id);
+      const cred=await navigator.credentials.create({
+        publicKey:{
+          challenge:chal,
+          rp:{name:"Pocket Ledger"},
+          user:{id:uidBytes,name:p.email||p.name||p.id,displayName:p.name||"Pocket Ledger"},
+          pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+          authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
+          timeout:60000
+        }
+      });
+      if(!cred||!cred.rawId)throw new Error("cancelled");
+      p.bioCredId=b64uEnc(cred.rawId);
+      p.bioEnabled=true;
+      saveProfiles();
+      openPinSettings();render();
+    }catch(e){
+      if(eb){eb.style.color="var(--spend)";eb.textContent="Biometric setup was cancelled or unavailable on this browser."}
+    }
+    return;
+  }
+  if(eb){
+    eb.style.color="var(--spend)";
+    eb.textContent="Export and install the updated Android APK to use native fingerprint/face unlock, or open on HTTPS.";
+  }
+}
+async function promptBiometricUnlock(){
+  const p=activeProfile();
+  if(!appLocked||!p.bioEnabled)return;
+  const bt=bioType();
+  if(bt==="native"){
+    pendingBioAction="unlock";
+    const allowCred=!p.pinHash&&isNativeBioCred();
+    window.AndroidBiometric.authenticate("Unlock Pocket Ledger",p.name||"Verify your identity",allowCred);
+    return;
+  }
+  if(bt==="web"&&p.bioCredId){
+    try{
+      const chal=new Uint8Array(32);
+      crypto.getRandomValues(chal);
+      await navigator.credentials.get({
+        publicKey:{
+          challenge:chal,
+          allowCredentials:[{type:"public-key",id:b64uDec(p.bioCredId)}],
+          userVerification:"required",
+          timeout:60000
+        }
+      });
+      appLocked=false;pinInput="";pinError="";
+      renderPinLock();
+    }catch(e){
+      pinError="Biometric check cancelled."+(p.pinHash?" Enter your PIN or tap fingerprint to retry.":" Tap below to retry.");
+      renderPinLock();
+    }
+    return;
+  }
+  pinError="Biometrics unavailable on this device/context."+(p.pinHash?" Enter your 4-digit PIN.":" Tap Switch or reinstall the updated APK.");
+  renderPinLock();
+}
+function savePin(){
+  const a=$("#pin1").value.trim(),b=$("#pin2").value.trim();
+  if(!/^\d{4}$/.test(a)){$("#e").textContent="Enter exactly 4 digits.";return}
+  if(a!==b){$("#e").textContent="PINs don’t match.";return}
+  const p=activeProfile();
+  p.pinHash=hashPin(p.id,a);
+  saveProfiles();close_();render();
+}
+function removePin(){
+  const p=activeProfile();
+  p.pinHash="";saveProfiles();
+  if(!p.bioEnabled){appLocked=false;renderPinLock()}
+  close_();render();
+}
+function lockNow(){
+  if(!isProfileLocked(activeProfile()))return;
+  appLocked=true;pinInput="";pinError="";
+  renderPinLock();
+  if(activeProfile().bioEnabled)setTimeout(()=>promptBiometricUnlock(),180);
+}
+function renderPinLock(){
+  const el=$("#pinLock");if(!el)return;
+  const p=activeProfile();
+  if(!appLocked||!isProfileLocked(p)){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;
+  const hasOther=profiles.length>1;
+  if(!p.pinHash&&p.bioEnabled){
+    el.innerHTML=`
+      <div class="profile-avatar-lg">${avatarHtml(p,false)}</div>
+      <div class="pin-title">${esc(p.name||"Pocket Ledger")}</div>
+      <p class="pin-sub">Verify your fingerprint or face to unlock</p>
+      <div class="pin-err">${esc(pinError)}</div>
+      <button type="button" class="bio-only-btn" onclick="promptBiometricUnlock()">
+        ${fingerprintSvg()}
+        <span>Unlock with biometrics</span>
+      </button>
+      ${hasOther?'<button type="button" class="pin-switch-link" onclick="openSwitchFromLock()">Switch account</button>':""}
+    `;
+    return;
+  }
+  const dots=[0,1,2,3].map(i=>`<i class="${i<pinInput.length?"f":""}"></i>`).join("");
+  const leftSlot=p.bioEnabled?"bio":"switch";
+  const keys=[1,2,3,4,5,6,7,8,9,leftSlot,0,"back"].map(k=>{
+    if(k==="bio")return `<button type="button" class="pin-key bio" onclick="promptBiometricUnlock()" aria-label="Unlock with biometrics">${fingerprintSvg()}</button>`;
+    if(k==="switch")return hasOther?`<button type="button" class="pin-key alt" onclick="openSwitchFromLock()">Switch</button>`:'<div></div>';
+    if(k==="back")return `<button type="button" class="pin-key alt" onclick="pinBack()" aria-label="Backspace">⌫</button>`;
+    return `<button type="button" class="pin-key" onclick="pinTap('${k}')">${k}</button>`;
+  }).join("");
+  el.innerHTML=`
+    <div class="profile-avatar-lg">${avatarHtml(p,false)}</div>
+    <div class="pin-title">${esc(p.name||"Pocket Ledger")}</div>
+    <p class="pin-sub">${p.bioEnabled?"Use biometrics or enter your 4-digit PIN":"Enter your 4-digit PIN to unlock"}</p>
+    <div class="pin-dots${pinError&&pinInput.length===4?" bad":""}">${dots}</div>
+    <div class="pin-err">${esc(pinError)}</div>
+    <div class="pin-pad">${keys}</div>
+    ${p.bioEnabled&&hasOther?'<button type="button" class="pin-switch-link" onclick="openSwitchFromLock()">Switch account</button>':""}
+  `;
+}
+function pinTap(d){
+  if(pinInput.length>=4)return;
+  pinError="";pinInput+=d;
+  if(pinInput.length===4){
+    const p=activeProfile();
+    if(hashPin(p.id,pinInput)===p.pinHash){
+      appLocked=false;pinInput="";renderPinLock();return;
+    }else{
+      pinError="Incorrect PIN. Try again.";
+      renderPinLock();
+      setTimeout(()=>{pinInput="";renderPinLock()},320);
+      return;
+    }
+  }
+  renderPinLock();
+}
+function pinBack(){
+  pinError="";pinInput=pinInput.slice(0,-1);renderPinLock();
+}
+function openSwitchFromLock(){
+  const unlocked=profiles.filter(p=>p.id!==activeProfileId);
+  if(!unlocked.length){pinError="No other accounts yet.";renderPinLock();return}
+  open_(`<h2>Switch account</h2>
+  <div style="margin:10px 0 12px">
+    ${unlocked.map(p=>`<div class="acc-item" onclick="switchProfile('${esc(p.id)}')">
+      <div class="acc-av">${avatarHtml(p,false)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="tx-title">${esc(p.name||"Local Account")}</div>
+        <div class="tx-sub">${isProfileLocked(p)?lockModeLabel(p)+" protected":"On-device wallet"}</div>
+      </div>
+    </div>`).join("")}
+  </div>
+  <div class="acts"><button class="btn alt" onclick="close_()">Cancel</button></div>`);
+}
+
+function exportBackupJson(){
+  const p=activeProfile();
+  const payload=JSON.stringify({
+    app:"Pocket Ledger",
+    version:2,
+    exportedAt:new Date().toISOString(),
+    profile:{name:p.name,email:p.email,photo:profilePhoto(p.id)||""},
+    data:{accs,txs,cats,budget,hideBal}
+  },null,2);
+  try{
+    const blob=new Blob([payload],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    const slug=(p.name||"pocket-ledger").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"pocket-ledger";
+    a.href=url;a.download=slug+"-backup.json";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    open_(`<h2>Backup downloaded</h2>
+    <p style="font-size:13.5px;color:var(--mute);margin:6px 0 0">Saved <b>${txs.length}</b> transactions, <b>${accs.length}</b> savings goals, and <b>${cats.length}</b> categories.</p>
+    <div class="acts"><button class="btn" onclick="close_()">Done</button></div>`);
+  }catch(e){
+    open_(`<h2>Backup unavailable</h2>
+    <p style="font-size:13.5px;color:var(--mute)">File downloads aren’t supported here. Try <b>Export to Google Sheets</b> to copy your records instead.</p>
+    <div class="acts"><button class="btn alt" onclick="close_()">Close</button></div>`);
+  }
+}
+function handleImportJson(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(fr.result||""));
+      const d=parsed.data||parsed;
+      if(!Array.isArray(d.txs)&&!Array.isArray(d.accs))throw new Error("bad");
+      pendingImportData={
+        accs:Array.isArray(d.accs)?d.accs:[],
+        txs:Array.isArray(d.txs)?d.txs:[],
+        cats:normalizeCats(d.cats),
+        budget:Number(d.budget)||0,
+        hideBal:Boolean(d.hideBal),
+        name:parsed.profile&&parsed.profile.name?String(parsed.profile.name):"",
+        photo:parsed.profile&&parsed.profile.photo?String(parsed.profile.photo):""
+      };
+      open_(`<h2>Restore backup?</h2>
+      <p style="font-size:13.5px;color:var(--mute);margin:6px 0 0">This will replace the current profile’s records with <b>${pendingImportData.txs.length}</b> transactions, <b>${pendingImportData.accs.length}</b> goals, and <b>${pendingImportData.cats.length}</b> categories.</p>
+      <div class="acts"><button class="btn alt" onclick="pendingImportData=null;close_()">Cancel</button><button class="btn" onclick="confirmImportJson()">Restore</button></div>`);
+    }catch(e){
+      open_(`<h2>Invalid backup file</h2>
+      <p style="font-size:13.5px;color:var(--mute)">Please pick a valid JSON file downloaded from Pocket Ledger.</p>
+      <div class="acts"><button class="btn alt" onclick="close_()">Close</button></div>`);
+    }
+  };
+  fr.readAsText(f);inp.value="";
+}
+function confirmImportJson(){
+  if(!pendingImportData)return;
+  accs=pendingImportData.accs;
+  txs=pendingImportData.txs;
+  cats=pendingImportData.cats;
+  budget=pendingImportData.budget;
+  hideBal=pendingImportData.hideBal;
+  if(pendingImportData.photo)setProfilePhoto(activeProfileId,pendingImportData.photo);
+  pendingImportData=null;
+  lsSet();close_();render();
+}
+function openPlayInfo(){
+  open_(`<h2>Cloud Sync &amp; Google Play</h2>
+  <div class="info-note" style="margin-top:8px">
+    <b>Why Google Sign-In isn’t inside this offline APK</b>
+    <p>Google blocks sign-in popups inside local <code>file://</code> WebViews. Real Google Sign-In and cross-device cloud sync require hosting your app on HTTPS or adding native Android Credential Manager backed by a Firebase / Google Cloud project.</p>
+  </div>
+  <div class="info-note">
+    <b>Publishing to Google Play Store</b>
+    <p>To list Pocket Ledger on Google Play, register a Google Play Console developer account ($25 one-time fee), open your exported Android project in Android Studio, and run <b>Build → Generate Signed Bundle / APK</b> to produce a release <code>.aab</code> bundle.</p>
+  </div>
+  <p style="font-size:12.5px;color:var(--mute);margin:0 0 8px">Until then, your on-device accounts, PIN lock, and JSON backups keep everything private and safe offline.</p>
+  <div class="acts"><button class="btn" onclick="close_()">Got it</button></div>`);
+}
+
 /* ---------- export ---------- */
-function lastExp(){try{return +localStorage.getItem("pl_last")||0}catch(e){return 0}}
+function exportKey(){return activeProfileId==="default"?"pl_last":"pl_last_"+activeProfileId}
+function lastExp(){try{return +localStorage.getItem(exportKey())||0}catch(e){return 0}}
 function pickList(){const o=$("#onlynew");return [...txs].filter(t=>!(o&&o.checked)||t.ts>lastExp()).sort((a,b)=>a.ts-b.ts)}
-function markExported(){const l=pickList();if(l.length){try{localStorage.setItem("pl_last",Math.max(...l.map(t=>t.ts)))}catch(e){}}}
+function markExported(){const l=pickList();if(l.length){try{localStorage.setItem(exportKey(),Math.max(...l.map(t=>t.ts)))}catch(e){}}}
 function rows(){
   const h=["Date","Time","Type","Amount","Item / Note","Place","Category","Savings goal","Photo"];
   const r=pickList().map(t=>{const d=new Date(t.ts);return [d.toLocaleDateString("en-CA"),d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),t.type==="expense"?"Expense":"Deposit",t.amount,t.item||"",t.place||"",t.cat||"",t.accName||"",t.img?"Yes":""]});
@@ -1168,6 +2034,28 @@ async function dlCsv(){
     $("#e").style.color="var(--accent)";$("#e").textContent="CSV downloaded.";markExported();
   }catch(e){$("#e").textContent="Download isn’t available here. Use Copy instead."}
 }
+/* ---------- init (always start on Home tab) ---------- */
+(async()=>{
+  loadProfiles();
+  applyTheme(themeMode);
+  loadCurrentProfileState();
+  const prof=activeProfile();
+  appLocked=isProfileLocked(prof);
+  tab="home";
+  render();
+  renderPinLock();
+  await detectWebBio();
+  try{
+    if(!window.claude)return;
+    const u=await claude.use("user");uid=u?await u.id():null;
+    db=await claude.use("db");
+    if(db&&uid){
+      accs=[];txs=[];
+      colRef("accs").onSnapshot(s=>{accs=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+      colRef("tx").onSnapshot(s=>{txs=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+    }
+  }catch(e){db=null}
+})();
 </script>
 </body>
 </html>
