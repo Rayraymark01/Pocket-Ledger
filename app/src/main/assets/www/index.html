@@ -55,8 +55,8 @@ button{font:inherit;cursor:pointer}
 /* Hero Emerald Balance Card */
 .hero-card{
   position:relative;overflow:hidden;border-radius:22px;padding:20px;
-  background:linear-gradient(135deg,#0d9668 0%,#076347 58%,#043d2c 100%);
-  color:#ffffff;box-shadow:0 16px 32px -12px rgba(5,78,56,0.45);
+  background:linear-gradient(135deg,var(--accent-2) 0%,var(--accent) 58%,var(--accent-deep) 100%);
+  color:#ffffff;box-shadow:0 16px 32px -12px rgba(15,23,42,0.34);
   margin-bottom:16px;
 }
 .hero-card::before{
@@ -410,9 +410,9 @@ nav.bnav button.on svg{stroke-width:2.3;transform:translateY(-1.5px) scale(1.06)
 /* Profile, Account & Settings */
 .avatar-btn{
   width:40px;height:40px;border-radius:999px;border:2px solid var(--card);
-  background:linear-gradient(135deg,#0d9668,#065f46);color:#fff;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent-deep));color:#fff;
   display:grid;place-items:center;flex:none;font-size:14px;font-weight:700;
-  box-shadow:0 4px 12px -4px rgba(6,78,59,0.4);padding:0;overflow:hidden;
+  box-shadow:0 4px 12px -4px rgba(15,23,42,0.32);padding:0;overflow:hidden;
 }
 .avatar-btn svg{width:19px;height:19px}
 .avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}
@@ -497,7 +497,7 @@ nav.bnav button.on svg{stroke-width:2.3;transform:translateY(-1.5px) scale(1.06)
 .acc-item.on{border-color:var(--accent);background:var(--soft)}
 .acc-av{
   width:38px;height:38px;border-radius:999px;flex:none;
-  background:linear-gradient(135deg,#0d9668,#065f46);color:#fff;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent-deep));color:#fff;
   display:grid;place-items:center;font-size:13.5px;font-weight:700;overflow:hidden;
 }
 .acc-av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -541,8 +541,8 @@ nav.bnav button.on svg{stroke-width:2.3;transform:translateY(-1.5px) scale(1.06)
 .bio-only-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-width:228px;border:0;border-radius:16px;padding:15px 22px;
-  background:linear-gradient(135deg,#0d9668,#065f46);color:#fff;
-  font-size:15px;font-weight:700;box-shadow:0 12px 24px -10px rgba(6,78,59,0.5);
+  background:linear-gradient(135deg,var(--accent-2),var(--accent-deep));color:#fff;
+  font-size:15px;font-weight:700;box-shadow:0 12px 24px -10px rgba(15,23,42,0.38);
 }
 .bio-only-btn svg{width:22px;height:22px}
 .bio-box{
@@ -646,6 +646,91 @@ nav.bnav button.on svg{stroke-width:2.3;transform:translateY(-1.5px) scale(1.06)
 .bud-dd-opt.on .bud-dd-name{color:var(--accent)}
 .bud-dd-check{width:16px;height:16px;color:var(--accent);flex:none;opacity:0}
 .bud-dd-opt.on .bud-dd-check{opacity:1}
+
+/* Due Dates / Bills */
+.bnav-dot{
+  position:absolute;top:4px;right:calc(50% - 14px);
+  width:7px;height:7px;border-radius:50%;background:var(--spend);
+  border:1.5px solid var(--card);pointer-events:none;
+}
+.due-month-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px;
+}
+.due-month-lbl{font-size:14px;font-weight:700;color:var(--ink)}
+.due-mbtn{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);display:grid;place-items:center;
+  cursor:pointer;font-size:16px;font-weight:700;
+}
+.due-notif-bar{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;
+  border-radius:15px;background:var(--soft);margin-bottom:12px;
+}
+.due-notif-icon{
+  width:36px;height:36px;border-radius:11px;background:var(--card);
+  color:var(--accent);display:grid;place-items:center;flex:none;
+  border:1px solid var(--line);
+}
+.due-notif-icon svg{width:18px;height:18px}
+.due-notif-txt{flex:1;min-width:0}
+.due-notif-txt b{display:block;font-size:12.5px;color:var(--ink)}
+.due-notif-txt small{display:block;font-size:11px;color:var(--mute);line-height:1.3;margin-top:1px}
+.due-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:11px;
+}
+.due-card.paid{opacity:.66}
+.due-chk{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  border:2px solid var(--line);background:transparent;color:#fff;
+  display:grid;place-items:center;cursor:pointer;padding:0;
+}
+.due-chk svg{width:14px;height:14px;opacity:0}
+.due-card.paid .due-chk{background:var(--accent);border-color:var(--accent)}
+.due-card.paid .due-chk svg{opacity:1}
+.due-mid{flex:1;min-width:0;cursor:pointer}
+.due-title{
+  font-size:14px;font-weight:700;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.due-card.paid .due-title{text-decoration:line-through;color:var(--mute)}
+.due-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  margin-top:3px;font-size:11.5px;color:var(--mute);
+}
+.due-tag{
+  display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;
+  font-size:10.5px;font-weight:700;background:var(--soft);color:var(--accent);
+}
+.due-tag.soon{background:#fef3c7;color:#b45309}
+.due-tag.hot{background:var(--spend-soft);color:var(--spend)}
+.due-tag.paid{background:var(--soft);color:var(--accent)}
+.due-right{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.due-amt{font-size:14px;font-weight:700}
+.due-date-sm{font-size:11px;color:var(--mute);margin-top:1px}
+.theme-colors{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;
+}
+.tc-sw{
+  width:32px;height:32px;border-radius:50%;border:2px solid transparent;
+  padding:0;cursor:pointer;position:relative;flex:none;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .14s ease,border-color .14s ease;
+}
+.tc-sw:active{transform:scale(.92)}
+.tc-sw.on{border-color:var(--ink);transform:scale(1.1);box-shadow:0 0 0 2px var(--card) inset,0 2px 8px rgba(0,0,0,.18)}
+.tc-custom{
+  width:32px;height:32px;border-radius:50%;overflow:hidden;position:relative;
+  border:2px solid var(--line);cursor:pointer;flex:none;
+  background:conic-gradient(#ef4444,#eab308,#22c55e,#06b6d4,#3b82f6,#a855f7,#ef4444);
+  display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.tc-custom.on{border-color:var(--ink);transform:scale(1.1)}
+.tc-custom input[type="color"]{
+  position:absolute;inset:-6px;width:44px;height:44px;opacity:0;cursor:pointer;border:0;padding:0;
+}
+.tc-label{font-size:12px;color:var(--mute);margin-top:8px;font-weight:600}
 </style>
 </head>
 <body>
@@ -691,9 +776,10 @@ nav.bnav button.on svg{stroke-width:2.3;transform:translateY(-1.5px) scale(1.06)
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8.2 4c2 0 3.3 1.1 3.8 2 .5-.9 1.8-2 3.8-2C19.5 4 22.5 7.5 21 11.5 19 16.5 12 21 12 21z"/></svg>
     <span>Goals</span>
   </button>
-  <button data-t="cats">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-    <span>Cats</span>
+  <button data-t="due">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+    <span>Due</span>
+    <span class="bnav-dot" id="dueNavDot" hidden></span>
   </button>
   <button data-t="hist">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
@@ -732,10 +818,19 @@ const DEFAULT_CATS=[
   setTimeout(dismiss,reduce?100:2650);
 })();
 
-let accs=[],txs=[],cats=[],budgets=[],budget=0,hideBal=false,tab="home";
+let accs=[],txs=[],cats=[],budgets=[],bills=[],budget=0,hideBal=false,tab="home";
 let statsPeriod="month",selectedPieCat=null,barMonths=6,selectedMonthKey=null,lastPieGroups=[];
 let histFilter="all",histQuery="",showSearch=false;
-let profiles=[],activeProfileId="default",themeMode="system";
+let profiles=[],activeProfileId="default",themeMode="system",accentHex="#0a7a57";
+const COLOR_THEMES=[
+  {name:"Emerald",hex:"#0a7a57"},
+  {name:"Ocean",hex:"#2563eb"},
+  {name:"Violet",hex:"#7c3aed"},
+  {name:"Rose",hex:"#e11d48"},
+  {name:"Amber",hex:"#d97706"},
+  {name:"Teal",hex:"#0d9488"},
+  {name:"Slate",hex:"#334155"}
+];
 let appLocked=false,pinInput="",pinError="",pendingImportData=null;
 let webBioAvailable=false,editPhotoDraft=null,pendingBioAction=null,splashFinished=false;
 let uid=null,db=null;
@@ -782,8 +877,8 @@ function lsGet(id){
 }
 function lsSet(){
   try{
-    localStorage.setItem(dataKey(activeProfileId),JSON.stringify({accs,txs,cats,budgets,budget,hideBal}));
-    if(activeProfileId==="default")localStorage.setItem("pl",JSON.stringify({accs,txs,cats,budgets,budget,hideBal}));
+    localStorage.setItem(dataKey(activeProfileId),JSON.stringify({accs,txs,cats,budgets,bills,budget,hideBal}));
+    if(activeProfileId==="default")localStorage.setItem("pl",JSON.stringify({accs,txs,cats,budgets,bills,budget,hideBal}));
   }catch(e){}
 }
 function photoKey(id){return "pl_photo_"+(id||activeProfileId||"default")}
@@ -825,10 +920,13 @@ function loadProfiles(){
     activeProfileId=(aid&&profiles.some(p=>p.id===aid))?aid:profiles[0].id;
     const th=localStorage.getItem("pl_theme");
     themeMode=(th==="light"||th==="dark"||th==="system")?th:"system";
+    const ac=localStorage.getItem("pl_accent");
+    accentHex=(ac&&/^#[0-9a-f]{6}$/i.test(ac))?ac.toLowerCase():"#0a7a57";
   }catch(e){
     profiles=[{id:"default",name:"",email:"",pinHash:"",bioEnabled:false,bioCredId:""}];
     activeProfileId="default";
     themeMode="system";
+    accentHex="#0a7a57";
   }
 }
 function saveProfiles(){
@@ -921,18 +1019,72 @@ window.__onSplashDone=function(){
     setTimeout(()=>promptBiometricUnlock(),180);
   }
 };
+function hexToRgb(hex){
+  const h=String(hex||"#0a7a57").replace("#","");
+  return {r:parseInt(h.slice(0,2),16)||10,g:parseInt(h.slice(2,4),16)||122,b:parseInt(h.slice(4,6),16)||87};
+}
+function rgbToHex(r,g,b){
+  const c=v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0");
+  return "#"+c(r)+c(g)+c(b);
+}
+function mixHex(hexA,hexB,t){
+  const a=hexToRgb(hexA),b=hexToRgb(hexB);
+  return rgbToHex(a.r+(b.r-a.r)*t,a.g+(b.g-a.g)*t,a.b+(b.b-a.b)*t);
+}
+function relLum(hex){
+  const {r,g,b}=hexToRgb(hex);
+  const f=v=>{const s=v/255;return s<=0.03928?s/12.92:Math.pow((s+0.055)/1.055,2.4)};
+  return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
+}
+function isDarkNow(){
+  if(themeMode==="dark")return true;
+  if(themeMode==="light")return false;
+  try{return Boolean(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){return false}
+}
+function applyAccentColor(hex){
+  accentHex=/^#[0-9a-f]{6}$/i.test(String(hex||""))?String(hex).toLowerCase():"#0a7a57";
+  try{localStorage.setItem("pl_accent",accentHex)}catch(e){}
+  const root=document.documentElement;
+  if(!root||!root.style||!root.style.setProperty)return;
+  const dark=isDarkNow();
+  const {r,g,b}=hexToRgb(accentHex);
+  const acc=dark?mixHex(accentHex,"#ffffff",0.22):accentHex;
+  const acc2=dark?mixHex(accentHex,"#ffffff",0.36):mixHex(accentHex,"#ffffff",0.18);
+  const deep=mixHex(accentHex,"#000000",dark?0.45:0.42);
+  const soft=dark?"rgba("+r+","+g+","+b+",0.22)":mixHex(accentHex,"#ffffff",0.89);
+  const soft2=dark?"rgba("+r+","+g+","+b+",0.14)":mixHex(accentHex,"#ffffff",0.94);
+  const ink=relLum(acc)>0.54?"#0b1210":"#ffffff";
+  root.style.setProperty("--accent",acc);
+  root.style.setProperty("--accent-2",acc2);
+  root.style.setProperty("--accent-deep",deep);
+  root.style.setProperty("--accent-ink",ink);
+  root.style.setProperty("--soft",soft);
+  root.style.setProperty("--soft-2",soft2);
+}
+function setColorTheme(hex){
+  applyAccentColor(hex);
+  if(tab==="profile")render();
+}
 function applyTheme(mode){
   themeMode=(mode==="light"||mode==="dark")?mode:"system";
   try{localStorage.setItem("pl_theme",themeMode)}catch(e){}
   if(themeMode==="system")document.documentElement.removeAttribute("data-theme");
   else document.documentElement.dataset.theme=themeMode;
+  applyAccentColor(accentHex);
 }
+try{
+  if(window.matchMedia){
+    const mq=window.matchMedia("(prefers-color-scheme: dark)");
+    if(mq&&mq.addEventListener)mq.addEventListener("change",()=>{if(themeMode==="system")applyAccentColor(accentHex)});
+  }
+}catch(e){}
 function loadCurrentProfileState(){
   const l=lsGet(activeProfileId);
   accs=Array.isArray(l.accs)?l.accs:[];
   txs=Array.isArray(l.txs)?l.txs:[];
   cats=normalizeCats(l.cats);
   budgets=Array.isArray(l.budgets)?l.budgets:[];
+  bills=Array.isArray(l.bills)?l.bills:[];
   budget=Number(l.budget)||0;
   hideBal=Boolean(l.hideBal);
   selectedPieCat=null;selectedMonthKey=null;histQuery="";
@@ -946,6 +1098,7 @@ function switchProfile(id,skipLock){
   pinInput="";pinError="";
   renderPinLock();
   tab="home";close_();render();
+  syncDueReminders();
   if(appLocked&&prof.bioEnabled&&splashFinished)setTimeout(()=>promptBiometricUnlock(),220);
 }
 function colRef(k){return db.collection("data/users/"+uid+(k==="accs"?"":"/lists/tx"))}
@@ -1508,6 +1661,13 @@ function renderProfile(v,s){
         <button type="button" class="${themeMode==="light"?"on":""}" onclick="applyTheme('light');render()">Light</button>
         <button type="button" class="${themeMode==="dark"?"on":""}" onclick="applyTheme('dark');render()">Dark</button>
       </div>
+      <div class="tc-label">Color theme</div>
+      <div class="theme-colors">
+        ${COLOR_THEMES.map(ct=>`<button type="button" class="tc-sw${accentHex===ct.hex.toLowerCase()?" on":""}" style="background:${ct.hex}" title="${ct.name}" aria-label="${ct.name} theme" onclick="setColorTheme('${ct.hex}')"></button>`).join("")}
+        <label class="tc-custom${COLOR_THEMES.some(ct=>ct.hex.toLowerCase()===accentHex)?"":" on"}" title="Custom color">
+          <input type="color" value="${esc(accentHex)}" aria-label="Custom color theme" oninput="applyAccentColor(this.value)" onchange="setColorTheme(this.value)">
+        </label>
+      </div>
     </div>
 
     <div class="setting-card">
@@ -1631,8 +1791,388 @@ function renderBudgets(v){
   `;
 }
 
+let dueMonthKey=monthKey(Date.now());
+const DUE_HOURS=[0,6,12,18]; // 12am, 6am, 12pm, 6pm
+function parseLocalDate(str){
+  const m=String(str||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m)return null;
+  return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+}
+function formatYMD(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function todayLocalMidnight(){
+  const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());
+}
+function daysUntilDue(dueDateStr){
+  const d=parseLocalDate(dueDateStr);if(!d)return 999;
+  const t=todayLocalMidnight();
+  return Math.round((d.getTime()-t.getTime())/86400000);
+}
+function dueShortDate(dueDateStr){
+  const d=parseLocalDate(dueDateStr);if(!d)return dueDateStr||"";
+  return d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+}
+function nextMonthYMD(dueDateStr){
+  const d=parseLocalDate(dueDateStr);if(!d)return formatYMD(new Date());
+  const y=d.getFullYear(),mo=d.getMonth()+1,day=d.getDate();
+  const ny=mo>11?y+1:y,nm=mo%12;
+  const maxDay=new Date(ny,nm+1,0).getDate();
+  return formatYMD(new Date(ny,nm,Math.min(day,maxDay)));
+}
+function hashInt(str){
+  let h=0;
+  for(let i=0;i<str.length;i++)h=((h<<5)-h+str.charCodeAt(i))|0;
+  return Math.abs(h)%200000000;
+}
+function buildDueReminderSchedule(){
+  const now=Date.now();
+  const list=[];
+  bills.forEach(b=>{
+    if(b.paid||b.notify===false)return;
+    const due=parseLocalDate(b.dueDate);
+    if(!due)return;
+    const dueLbl=dueShortDate(b.dueDate);
+    const amtTxt=b.amount>0?peso(b.amount):"Payment";
+    const baseId=hashInt(String(b.id||b.title||"bill"))*20;
+    let slot=0;
+    for(let off=-3;off<=0;off++){
+      const msgTitle=off===0?"Due today: "+b.title:off===-1?"Due tomorrow: "+b.title:"Due in "+Math.abs(off)+" days: "+b.title;
+      const msgBody=off===0?amtTxt+" is due today":amtTxt+" due on "+dueLbl;
+      DUE_HOURS.forEach(hr=>{
+        const at=new Date(due.getFullYear(),due.getMonth(),due.getDate()+off,hr,0,0,0).getTime();
+        slot++;
+        if(at>now+1000){
+          list.push({id:baseId+slot,at,title:msgTitle,body:msgBody});
+        }
+      });
+    }
+  });
+  list.sort((a,b)=>a.at-b.at);
+  return list.slice(0,250);
+}
+function nativeRemindersAvailable(){
+  try{return Boolean(window.AndroidReminders&&typeof window.AndroidReminders.syncReminders==="function")}catch(e){return false}
+}
+function nativeRemindersEnabled(){
+  try{return nativeRemindersAvailable()&&Boolean(window.AndroidReminders.isEnabled())}catch(e){return false}
+}
+function syncDueReminders(){
+  try{
+    if(nativeRemindersAvailable()){
+      const items=buildDueReminderSchedule();
+      window.AndroidReminders.syncReminders(JSON.stringify(items));
+    }
+  }catch(e){}
+  updateDueNavDot();
+}
+function enableDueNotifs(){
+  if(nativeRemindersAvailable()){
+    try{
+      window.AndroidReminders.requestPermission();
+      setTimeout(()=>{syncDueReminders();render()},900);
+      return;
+    }catch(e){}
+  }
+  open_(`<h2>Phone notifications</h2>
+  <div class="info-note" style="margin-top:8px">
+    <b>Works even when the app is closed</b>
+    <p>Install the exported Android APK on your phone to receive automatic <b>6 AM, 12 PM, 6 PM, and 12 AM</b> notifications starting <b>3 days before</b> each due date.</p>
+  </div>
+  <div class="acts"><button class="btn" onclick="close_()">Got it</button></div>`);
+}
+function testDueNotif(){
+  const nextUnpaid=bills.filter(b=>!b.paid).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate)))[0];
+  const title=nextUnpaid?"Due reminder: "+nextUnpaid.title:"Pocket Ledger Reminder";
+  const body=nextUnpaid?(nextUnpaid.amount>0?peso(nextUnpaid.amount)+" ":"")+"due on "+dueShortDate(nextUnpaid.dueDate):"Alerts fire 4x a day (6 AM, 12 PM, 6 PM, 12 AM) starting 3 days before due date.";
+  if(nativeRemindersAvailable()){
+    if(!nativeRemindersEnabled()){enableDueNotifs();return}
+    try{window.AndroidReminders.testNotification(title,body);return}catch(e){}
+  }
+  open_(`<h2>Sample notification</h2>
+  <div class="due-notif-bar" style="margin-top:10px">
+    <div class="due-notif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+    <div class="due-notif-txt"><b>${esc(title)}</b><small>${esc(body)}</small></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--mute);margin:0">In the installed Android APK, this pops up as a real phone notification even when the app is closed.</p>
+  <div class="acts"><button class="btn" onclick="close_()">Close</button></div>`);
+}
+function updateDueNavDot(){
+  const dot=$("#dueNavDot");if(!dot)return;
+  const urgent=bills.some(b=>!b.paid&&daysUntilDue(b.dueDate)<=3);
+  dot.hidden=!urgent;
+}
+function shiftDueMonth(delta){
+  const parts=dueMonthKey.split("-").map(Number);
+  const d=new Date(parts[0],(parts[1]||1)-1+delta,1);
+  dueMonthKey=monthKey(d.getTime());
+  render();
+}
+function dueMonthLabel(key){
+  const parts=key.split("-").map(Number);
+  return new Date(parts[0],(parts[1]||1)-1,1).toLocaleDateString(undefined,{month:"long",year:"numeric"});
+}
+function dueRowHtml(b){
+  const diff=daysUntilDue(b.dueDate);
+  let tagHtml="";
+  if(b.paid)tagHtml='<span class="due-tag paid">Paid'+(b.paidTxId?" · In History":"")+'</span>';
+  else if(diff<0)tagHtml=`<span class="due-tag hot">Overdue ${Math.abs(diff)}d</span>`;
+  else if(diff===0)tagHtml='<span class="due-tag hot">Due today</span>';
+  else if(diff===1)tagHtml='<span class="due-tag hot">Tomorrow</span>';
+  else if(diff<=3)tagHtml=`<span class="due-tag soon">In ${diff} days</span>`;
+  const recTag=b.recurring?'<span>· Monthly</span>':"";
+  const bellTag=!b.paid&&b.notify!==false?'<span>· 🔔 4×/day</span>':"";
+  const chkAction=b.paid?`toggleDueUnpaid('${esc(b.id)}')`:`openConfirmPayDue('${esc(b.id)}')`;
+  return `<div class="due-card${b.paid?" paid":""}">
+    <button type="button" class="due-chk" onclick="${chkAction}" aria-label="${b.paid?"Mark unpaid":"Confirm payment"}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+    </button>
+    <div class="due-mid" onclick="openDueModal('${esc(b.id)}')">
+      <div class="due-title">${esc(b.title)}</div>
+      <div class="due-meta">${tagHtml}${recTag}${bellTag}</div>
+    </div>
+    <div class="due-right" onclick="openDueModal('${esc(b.id)}')" style="cursor:pointer">
+      <div class="due-amt">${b.amount>0?peso(b.amount):"—"}</div>
+      <div class="due-date-sm">${dueShortDate(b.dueDate)}</div>
+    </div>
+  </div>`;
+}
+function renderDue(v){
+  const inMonth=bills.filter(b=>String(b.dueDate||"").startsWith(dueMonthKey));
+  const unpaid=inMonth.filter(b=>!b.paid).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate)));
+  const paid=inMonth.filter(b=>b.paid).sort((a,b)=>String(b.dueDate).localeCompare(String(a.dueDate)));
+  const totalDue=inMonth.reduce((s,b)=>s+(Number(b.amount)||0),0);
+  const unpaidAmt=unpaid.reduce((s,b)=>s+(Number(b.amount)||0),0);
+  const paidAmt=paid.reduce((s,b)=>s+(Number(b.amount)||0),0);
+  const pct=totalDue>0?Math.min(100,Math.round((paidAmt/totalDue)*100)):(inMonth.length?Math.round((paid.length/inMonth.length)*100):0);
+
+  const isNative=nativeRemindersAvailable();
+  const isOn=nativeRemindersEnabled();
+  const notifBtn=isNative&&!isOn
+    ?'<button type="button" class="btn sm" onclick="enableDueNotifs()">Enable</button>'
+    :'<button type="button" class="btn sm alt" onclick="testDueNotif()">Test</button>';
+  const notifSub=isNative
+    ?(isOn?"6 AM · 12 PM · 6 PM · 12 AM, starts 3 days before (works when closed)":"Tap Enable to allow phone alerts 4×/day before due dates")
+    :"6 AM · 12 PM · 6 PM · 12 AM, starts 3 days before (background alerts run in APK)";
+
+  v.innerHTML=`
+    <div class="topbar">
+      <div class="topbar-left"><h1 class="page-title">Due Dates</h1></div>
+      <button type="button" class="btn sm" onclick="openDueModal()">+ Add Bill</button>
+    </div>
+
+    <div class="due-month-bar">
+      <button type="button" class="due-mbtn" onclick="shiftDueMonth(-1)" aria-label="Previous month">‹</button>
+      <span class="due-month-lbl">${esc(dueMonthLabel(dueMonthKey))}</span>
+      <button type="button" class="due-mbtn" onclick="shiftDueMonth(1)" aria-label="Next month">›</button>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-top">
+        <span class="hero-label">To Pay This Month</span>
+        <span class="hero-pill">${unpaid.length} unpaid</span>
+      </div>
+      <div class="hero-bal" style="margin-bottom:4px">${peso(unpaidAmt)}</div>
+      <div class="hero-progress"><i style="width:${pct}%"></i></div>
+      <div class="hero-foot" style="border-top:0;padding-top:4px">
+        <span>${peso(paidAmt)} paid (${paid.length})</span>
+        <span>${peso(totalDue)} total</span>
+      </div>
+    </div>
+
+    <div class="due-notif-bar">
+      <div class="due-notif-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <div class="due-notif-txt">
+        <b>4× Daily Reminders Active</b>
+        <small>${notifSub}</small>
+      </div>
+      ${notifBtn}
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">To Pay</h2>
+      <button type="button" class="link-btn" onclick="openDueModal()">+ New</button>
+    </div>
+    ${unpaid.length?unpaid.map(dueRowHtml).join(""):'<div class="card"><div class="empty">Nothing left to pay for ${esc(dueMonthLabel(dueMonthKey))}. Tap <b>+ Add Bill</b> to list your due dates.</div></div>'}
+
+    ${paid.length?`<div class="sec-head" style="margin-top:14px">
+      <h2 class="sec-title">Paid (${paid.length})</h2>
+    </div>
+    ${paid.map(dueRowHtml).join("")}`:""}
+  `;
+}
+function openDueModal(editId){
+  const ex=editId?bills.find(b=>b.id===editId):null;
+  const defDate=formatYMD(new Date(new Date().getFullYear(),new Date().getMonth(),Math.min(28,new Date().getDate()+3)));
+  const dueVal=ex&&ex.dueDate?ex.dueDate:(dueMonthKey===monthKey(Date.now())?defDate:dueMonthKey+"-15");
+  open_(`<h2>${ex?"Edit due date":"Add bill / due date"}</h2>
+  <label>Bill / what to pay</label>
+  <input id="dt" placeholder="e.g. Meralco, Rent, Internet, Motorcycle" value="${esc(ex?ex.title:"")}" maxlength="40">
+  <label>Amount (₱)</label>
+  <input id="da" class="amt" type="number" inputmode="decimal" placeholder="0.00" step="0.01" value="${ex&&ex.amount?ex.amount:""}">
+  <label>Due date</label>
+  <input id="dd" type="date" value="${esc(dueVal)}">
+  <label>Note (optional)</label>
+  <input id="dn" placeholder="e.g. Account number or payment app" value="${esc(ex?ex.note:"")}" maxlength="80">
+  <label class="chk" style="margin-top:10px"><input type="checkbox" id="dnot"${!ex||ex.notify!==false?" checked":""}> Notify 4×/day (6 AM, 12 PM, 6 PM, 12 AM) starting 3 days before</label>
+  <label class="chk"><input type="checkbox" id="drec"${ex&&ex.recurring?" checked":""}> Repeat every month when marked paid</label>
+  <div class="err" id="e"></div>
+  <div class="acts">
+    ${ex?`<button type="button" class="btn alt" style="flex:0 0 auto;color:var(--spend)" onclick="armDelDue(this,'${esc(ex.id)}')">Delete</button>`:'<button type="button" class="btn alt" onclick="close_()">Cancel</button>'}
+    ${ex&&!ex.paid?`<button type="button" class="btn alt" onclick="openConfirmPayDue('${esc(ex.id)}')">Mark paid</button>`:""}
+    <button type="button" class="btn" onclick="saveDue('${ex?esc(ex.id):""}')">${ex?"Save":"Add"}</button>
+  </div>`);
+  if(!ex)setTimeout(()=>$("#dt").focus(),50);
+}
+function saveDue(editId){
+  const title=$("#dt").value.trim();
+  const amount=Math.max(0,parseFloat($("#da").value)||0);
+  const dueDate=$("#dd").value;
+  const note=$("#dn").value.trim();
+  const notify=Boolean($("#dnot").checked);
+  const recurring=Boolean($("#drec").checked);
+  if(!title){$("#e").textContent="Enter a name for this bill.";return}
+  if(!parseLocalDate(dueDate)){$("#e").textContent="Pick a valid due date.";return}
+  if(editId){
+    const idx=bills.findIndex(b=>b.id===editId);
+    if(idx>=0)bills[idx]={...bills[idx],title,amount,dueDate,note,notify,recurring};
+  }else{
+    bills.push({id:"d"+Date.now()+Math.random().toString(36).slice(2,5),title,amount,dueDate,note,notify,recurring,paid:false,paidAt:0,ts:Date.now()});
+  }
+  dueMonthKey=dueDate.slice(0,7);
+  lsSet();syncDueReminders();
+  if(notify&&nativeRemindersAvailable()&&!nativeRemindersEnabled())enableDueNotifs();
+  close_();render();
+}
+let selPayDueCat="",selPayDueBudgetId="";
+function selectPayDueBudget(id){
+  selPayDueBudgetId=id||"";
+  const hid=$("#pdbud");if(hid)hid.value=selPayDueBudgetId;
+  const btn=$("#pdbudBtn");if(btn)btn.innerHTML=budDdTriggerInner(selPayDueBudgetId);
+  document.querySelectorAll("#pdbudMenu .bud-dd-opt").forEach(el=>{
+    el.classList.toggle("on",(el.dataset.bid||"")===selPayDueBudgetId);
+  });
+  const dd=$("#pdbudDd");if(dd)dd.classList.remove("open");
+  const er=$("#e");if(er)er.textContent="";
+}
+function togglePayDueDd(){
+  const dd=$("#pdbudDd");if(dd)dd.classList.toggle("open");
+}
+function openConfirmPayDue(id){
+  const b=bills.find(x=>x.id===id);if(!b)return;
+  const defCat=cats.find(c=>c.name.toLowerCase()==="bills")||cats[0];
+  selPayDueCat=defCat?defCat.name:"Other";
+  selPayDueBudgetId="";
+  const oldEditing=editingOldExp;editingOldExp=null;
+  const chk='<svg class="bud-dd-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+  const noneOpt='<button type="button" class="bud-dd-opt on" data-bid="" onclick="selectPayDueBudget(this.dataset.bid)">'
+    +'<div class="bud-dd-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg></div>'
+    +'<div class="bud-dd-mid"><div class="bud-dd-name">None</div><div class="bud-dd-bal">Don’t deduct from a budget</div></div>'+chk+'</button>';
+  const budOpts=budgets.map(bd=>{
+    const left=budgetStats(bd.id).left;
+    const empty=left<=0;
+    const lbl=left<0?pesoCompact(left)+" · Deposit first":left===0?"₱0 · Deposit first":pesoCompact(left)+" available";
+    return `<button type="button" class="bud-dd-opt" data-bid="${esc(bd.id)}" onclick="selectPayDueBudget('${esc(bd.id)}')">
+      ${budgetBadgeHtml(bd)}
+      <div class="bud-dd-mid">
+        <div class="bud-dd-name">${esc(bd.name)}</div>
+        <div class="bud-dd-bal${empty?" over":""}">${lbl}</div>
+      </div>
+      ${chk}
+    </button>`;
+  }).join("");
+  open_(`<h2>Confirm payment</h2>
+  <div style="font-size:13.5px;color:var(--mute);margin-bottom:6px">Mark <b>${esc(b.title)}</b> (due ${dueShortDate(b.dueDate)}) as paid?</div>
+  <label>Amount paid (₱)</label>
+  <input id="pda" class="amt" type="number" inputmode="decimal" placeholder="0.00" step="0.01" value="${b.amount?b.amount:""}">
+  <label class="chk" style="margin-top:10px"><input type="checkbox" id="pdhist" checked onchange="const w=$('#pdOpts');if(w)w.hidden=!this.checked"> Also record in History as an expense</label>
+  <div id="pdOpts">
+    ${budgets.length?`<label>Deduct from monthly budget (optional)</label>
+    <input type="hidden" id="pdbud" value="">
+    <div class="bud-dd" id="pdbudDd">
+      <button type="button" class="bud-dd-btn" id="pdbudBtn" onclick="togglePayDueDd()">${budDdTriggerInner("")}</button>
+      <div class="bud-dd-menu" id="pdbudMenu" role="listbox">${noneOpt}${budOpts}</div>
+    </div>`:""}
+    <label>Category</label>
+    <div class="chips" id="pdcats">${cats.map(c=>`<button type="button" class="chip${c.name===selPayDueCat?" on":""}" data-c="${esc(c.name)}"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</button>`).join("")}</div>
+    <label>Note (optional)</label>
+    <input id="pdnote" placeholder="e.g. Paid via GCash" value="${esc(b.note||"")}">
+  </div>
+  <div class="err" id="e"></div>
+  <div class="acts">
+    <button type="button" class="btn alt" onclick="close_()">Cancel</button>
+    <button type="button" class="btn" onclick="confirmPayDue('${esc(b.id)}')">Confirm Paid</button>
+  </div>`);
+  editingOldExp=oldEditing;
+  document.querySelectorAll("#pdcats .chip").forEach(c=>c.onclick=()=>{
+    selPayDueCat=c.dataset.c;
+    document.querySelectorAll("#pdcats .chip").forEach(x=>x.classList.toggle("on",x===c));
+  });
+}
+async function confirmPayDue(id){
+  const b=bills.find(x=>x.id===id);if(!b)return;
+  const amt=Math.max(0,parseFloat($("#pda").value)||0);
+  const logHist=Boolean($("#pdhist")&&$("#pdhist").checked);
+  const note=$("#pdnote")?$("#pdnote").value.trim():(b.note||"");
+  let bud=null;
+  if(logHist&&amt>0&&selPayDueBudgetId){
+    bud=budgets.find(x=>x.id===selPayDueBudgetId)||null;
+    if(bud){
+      const avail=budgetStats(bud.id).left;
+      if(avail<=0){$("#e").textContent="Deposit an amount into "+bud.name+" first before deducting.";return}
+      if(amt>avail){$("#e").textContent="Not enough balance in "+bud.name+" ("+peso(avail)+" available). Deposit more first.";return}
+    }
+  }
+  b.paid=true;
+  b.paidAt=Date.now();
+  b.paidAmount=amt;
+  if(logHist&&amt>0){
+    const txObj={
+      type:"expense",amount:amt,item:b.title,place:note||"Bill payment",
+      cat:selPayDueCat||(cats[0]?cats[0].name:"Other"),
+      budgetId:bud?bud.id:"",budgetName:bud?bud.name:"",
+      billId:b.id,ts:Date.now()
+    };
+    await add("tx",txObj);
+    b.paidTxId=txObj.id||"";
+  }
+  if(b.recurring){
+    const nm=nextMonthYMD(b.dueDate);
+    const exists=bills.some(x=>x.title.toLowerCase()===b.title.toLowerCase()&&x.dueDate.slice(0,7)===nm.slice(0,7));
+    if(!exists){
+      bills.push({
+        id:"d"+Date.now()+Math.random().toString(36).slice(2,5),
+        title:b.title,amount:b.amount,dueDate:nm,note:b.note||"",
+        notify:b.notify!==false,recurring:true,paid:false,paidAt:0,ts:Date.now()
+      });
+    }
+  }
+  lsSet();syncDueReminders();close_();render();
+}
+function toggleDueUnpaid(id){
+  const b=bills.find(x=>x.id===id);if(!b)return;
+  b.paid=false;b.paidAt=0;
+  lsSet();syncDueReminders();render();
+}
+function toggleDuePaid(id){
+  const b=bills.find(x=>x.id===id);if(!b)return;
+  if(b.paid)toggleDueUnpaid(id);
+  else openConfirmPayDue(id);
+}
+function armDelDue(btn,id){
+  if(btn.dataset.arm){
+    bills=bills.filter(b=>b.id!==id);
+    lsSet();syncDueReminders();close_();render();
+    return;
+  }
+  btn.dataset.arm=1;btn.textContent="Confirm?";
+  setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.textContent="Delete"}},3000);
+}
+
 let lastRenderedTab=null;
-const TAB_ORDER=["home","stats","budgets","goals","cats","hist","profile"];
+const TAB_ORDER=["home","stats","budgets","due","goals","cats","hist","profile"];
 
 function render(){
   const s=sums(),v=$("#view");
@@ -1643,10 +2183,12 @@ function render(){
   if(tab==="home")renderHome(v,s);
   else if(tab==="stats")renderStats(v);
   else if(tab==="budgets")renderBudgets(v);
+  else if(tab==="due")renderDue(v);
   else if(tab==="goals")renderGoals(v,s);
   else if(tab==="cats")renderCats(v);
   else if(tab==="profile")renderProfile(v,s);
   else renderHist(v);
+  updateDueNavDot();
   if(changed&&v&&v.classList){
     v.classList.remove("tab-in-right","tab-in-left","tab-in-fade");
     void v.offsetWidth;
@@ -2283,8 +2825,8 @@ function createProfile(){
   profiles.push({id,name,email,pinHash:pin?hashPin(id,pin):"",bioEnabled:false,bioCredId:""});
   activeProfileId=id;
   saveProfiles();
-  accs=[];txs=[];cats=DEFAULT_CATS.map(c=>({...c}));budgets=[];budget=0;hideBal=false;
-  lsSet();
+  accs=[];txs=[];cats=DEFAULT_CATS.map(c=>({...c}));budgets=[];bills=[];budget=0;hideBal=false;
+  lsSet();syncDueReminders();
   appLocked=false;
   close_();tab="home";render();
 }
@@ -2538,7 +3080,7 @@ function exportBackupJson(){
     version:2,
     exportedAt:new Date().toISOString(),
     profile:{name:p.name,email:p.email,photo:profilePhoto(p.id)||""},
-    data:{accs,txs,cats,budgets,budget,hideBal}
+    data:{accs,txs,cats,budgets,bills,budget,hideBal}
   },null,2);
   try{
     const blob=new Blob([payload],{type:"application/json"});
@@ -2549,7 +3091,7 @@ function exportBackupJson(){
     document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(url),1500);
     open_(`<h2>Backup downloaded</h2>
-    <p style="font-size:13.5px;color:var(--mute);margin:6px 0 0">Saved <b>${txs.length}</b> transactions, <b>${budgets.length}</b> monthly budgets, <b>${accs.length}</b> goals, and <b>${cats.length}</b> categories.</p>
+    <p style="font-size:13.5px;color:var(--mute);margin:6px 0 0">Saved <b>${txs.length}</b> transactions, <b>${budgets.length}</b> monthly budgets, <b>${bills.length}</b> due dates, <b>${accs.length}</b> goals, and <b>${cats.length}</b> categories.</p>
     <div class="acts"><button class="btn" onclick="close_()">Done</button></div>`);
   }catch(e){
     open_(`<h2>Backup unavailable</h2>
@@ -2564,19 +3106,20 @@ function handleImportJson(inp){
     try{
       const parsed=JSON.parse(String(fr.result||""));
       const d=parsed.data||parsed;
-      if(!Array.isArray(d.txs)&&!Array.isArray(d.accs)&&!Array.isArray(d.budgets))throw new Error("bad");
+      if(!Array.isArray(d.txs)&&!Array.isArray(d.accs)&&!Array.isArray(d.budgets)&&!Array.isArray(d.bills))throw new Error("bad");
       pendingImportData={
         accs:Array.isArray(d.accs)?d.accs:[],
         txs:Array.isArray(d.txs)?d.txs:[],
         cats:normalizeCats(d.cats),
         budgets:Array.isArray(d.budgets)?d.budgets:[],
+        bills:Array.isArray(d.bills)?d.bills:[],
         budget:Number(d.budget)||0,
         hideBal:Boolean(d.hideBal),
         name:parsed.profile&&parsed.profile.name?String(parsed.profile.name):"",
         photo:parsed.profile&&parsed.profile.photo?String(parsed.profile.photo):""
       };
       open_(`<h2>Restore backup?</h2>
-      <p style="font-size:13.5px;color:var(--mute);margin:6px 0 0">This will replace the current profile’s records with <b>${pendingImportData.txs.length}</b> transactions, <b>${pendingImportData.budgets.length}</b> budgets, <b>${pendingImportData.accs.length}</b> goals, and <b>${pendingImportData.cats.length}</b> categories.</p>
+      <p style="font-size:13.5px;color:var(--mute);margin:6px 0 0">This will replace the current profile’s records with <b>${pendingImportData.txs.length}</b> transactions, <b>${pendingImportData.budgets.length}</b> budgets, <b>${pendingImportData.bills.length}</b> due dates, <b>${pendingImportData.accs.length}</b> goals, and <b>${pendingImportData.cats.length}</b> categories.</p>
       <div class="acts"><button class="btn alt" onclick="pendingImportData=null;close_()">Cancel</button><button class="btn" onclick="confirmImportJson()">Restore</button></div>`);
     }catch(e){
       open_(`<h2>Invalid backup file</h2>
@@ -2592,11 +3135,12 @@ function confirmImportJson(){
   txs=pendingImportData.txs;
   cats=pendingImportData.cats;
   budgets=pendingImportData.budgets||[];
+  bills=pendingImportData.bills||[];
   budget=pendingImportData.budget;
   hideBal=pendingImportData.hideBal;
   if(pendingImportData.photo)setProfilePhoto(activeProfileId,pendingImportData.photo);
   pendingImportData=null;
-  lsSet();close_();render();
+  lsSet();syncDueReminders();close_();render();
 }
 function openPlayInfo(){
   open_(`<h2>Cloud Sync &amp; Google Play</h2>
@@ -2662,6 +3206,7 @@ async function dlCsv(){
   appLocked=isProfileLocked(prof);
   tab="home";
   render();
+  syncDueReminders();
   renderPinLock();
   await detectWebBio();
   try{

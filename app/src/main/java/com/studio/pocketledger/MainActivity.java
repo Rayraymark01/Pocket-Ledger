@@ -7,6 +7,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationManagerCompat;
 import android.provider.MediaStore;
 import android.view.View;
 import android.view.Window;
@@ -165,6 +167,7 @@ public class MainActivity extends AppCompatActivity {
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         webView.addJavascriptInterface(new BiometricBridge(), "AndroidBiometric");
+        webView.addJavascriptInterface(new ReminderBridge(), "AndroidReminders");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -333,6 +336,59 @@ public class MainActivity extends AppCompatActivity {
                     dispatchBiometricResult(false, "Biometric unlock unavailable.");
                 }
             });
+        }
+    }
+
+    private class ReminderBridge {
+        @JavascriptInterface
+        public boolean isSupported() {
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean isEnabled() {
+            try {
+                return NotificationManagerCompat.from(MainActivity.this).areNotificationsEnabled();
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void requestPermission() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 33) {
+                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.POST_NOTIFICATIONS)
+                            != PackageManager.PERMISSION_GRANTED) {
+                        ActivityCompat.requestPermissions(
+                            MainActivity.this,
+                            new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                            1042
+                        );
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void syncReminders(String jsonArray) {
+            try {
+                DueReminderReceiver.saveAndSchedule(MainActivity.this, jsonArray != null ? jsonArray : "[]");
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public void testNotification(String title, String body) {
+            try {
+                DueReminderReceiver.showNotification(
+                    MainActivity.this,
+                    999001,
+                    title != null ? title : "Due Date Reminder",
+                    body != null ? body : "Reminders are active on this device."
+                );
+            } catch (Exception ignored) {
+            }
         }
     }
 
