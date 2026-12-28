@@ -1,10 +1,13 @@
 package com.studio.pocketledger;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -20,32 +23,115 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.core.view.WindowInsetsControllerCompat;
+import java.io.File;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final String START_URL = "file:///android_asset/www/index.html";
     private WebView webView;
     private ValueCallback<Uri[]> fileUploadCallback;
+    private Uri cameraImageUri;
+    private WebChromeClient.FileChooserParams pendingFileParams;
+    private PermissionRequest pendingWebPermission;
 
     private final ActivityResultLauncher<Intent> filePickerLauncher =
         registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (fileUploadCallback == null) return;
             Uri[] uris = null;
-            if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                if (result.getData().getClipData() != null) {
-                    int count = result.getData().getClipData().getItemCount();
+            if (result.getResultCode() == RESULT_OK) {
+                Intent data = result.getData();
+                if (data != null && data.getClipData() != null) {
+                    int count = data.getClipData().getItemCount();
                     uris = new Uri[count];
                     for (int i = 0; i < count; i++) {
-                        uris[i] = result.getData().getClipData().getItemAt(i).getUri();
+                        uris[i] = data.getClipData().getItemAt(i).getUri();
                     }
-                } else if (result.getData().getData() != null) {
-                    uris = new Uri[]{ result.getData().getData() };
+                } else if (data != null && data.getData() != null) {
+                    uris = new Uri[]{ data.getData() };
+                } else if (cameraImageUri != null) {
+                    uris = new Uri[]{ cameraImageUri };
                 }
             }
             fileUploadCallback.onReceiveValue(uris);
             fileUploadCallback = null;
+            cameraImageUri = null;
         });
+
+    private final ActivityResultLauncher<String> cameraPermissionLauncher =
+        registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            if (pendingWebPermission != null) {
+                if (granted) {
+                    pendingWebPermission.grant(pendingWebPermission.getResources());
+                } else {
+                    pendingWebPermission.deny();
+                }
+                pendingWebPermission = null;
+                return;
+            }
+            if (pendingFileParams != null) {
+                WebChromeClient.FileChooserParams params = pendingFileParams;
+                pendingFileParams = null;
+                if (granted) {
+                    launchCameraOrChooser(params, true);
+                } else {
+                    launchCameraOrChooser(params, false);
+                }
+            }
+        });
+
+    private Intent createCameraCaptureIntent() {
+        try {
+            File photoDir = new File(getCacheDir(), "camera");
+            if (!photoDir.exists()) photoDir.mkdirs();
+            File photoFile = File.createTempFile("shot_", ".jpg", photoDir);
+            cameraImageUri = FileProvider.getUriForFile(
+                this,
+                getPackageName() + ".fileprovider",
+                photoFile
+            );
+            Intent captureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            captureIntent.putExtra(MediaStore.EXTRA_OUTPUT, cameraImageUri);
+            captureIntent.addFlags(
+                Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION
+            );
+            return captureIntent;
+        } catch (Exception e) {
+            cameraImageUri = null;
+            return null;
+        }
+    }
+
+    private void launchCameraOrChooser(WebChromeClient.FileChooserParams params, boolean preferCamera) {
+        try {
+            if (preferCamera) {
+                Intent camIntent = createCameraCaptureIntent();
+                if (camIntent != null) {
+                    filePickerLauncher.launch(camIntent);
+                    return;
+                }
+            }
+            Intent galleryIntent = params.createIntent();
+            if (true && ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                Intent camIntent = createCameraCaptureIntent();
+                if (camIntent != null) {
+                    Intent chooser = Intent.createChooser(galleryIntent, "Choose photo");
+                    chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[]{ camIntent });
+                    filePickerLauncher.launch(chooser);
+                    return;
+                }
+            }
+            filePickerLauncher.launch(galleryIntent);
+        } catch (Exception e) {
+            if (fileUploadCallback != null) {
+                fileUploadCallback.onReceiveValue(null);
+                fileUploadCallback = null;
+            }
+            cameraImageUri = null;
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -106,18 +192,37 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onPermissionRequest(PermissionRequest request) {
-                request.grant(request.getResources());
+                boolean wantsCamera = false;
+                for (String res : request.getResources()) {
+                    if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res)) {
+                        wantsCamera = true;
+                        break;
+                    }
+                }
+                if (wantsCamera && true && ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                    pendingWebPermission = request;
+                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+                } else {
+                    request.grant(request.getResources());
+                }
             }
 
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (fileUploadCallback != null) fileUploadCallback.onReceiveValue(null);
                 fileUploadCallback = callback;
-                try {
-                    filePickerLauncher.launch(params.createIntent());
-                } catch (Exception e) {
-                    fileUploadCallback = null;
-                    return false;
+                cameraImageUri = null;
+
+                boolean wantsCapture = params != null && params.isCaptureEnabled();
+                if (wantsCapture && true) {
+                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                        launchCameraOrChooser(params, true);
+                    } else {
+                        pendingFileParams = params;
+                        cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+                    }
+                } else {
+                    launchCameraOrChooser(params, false);
                 }
                 return true;
             }
