@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket Ledger</title>
+<meta name="claude:search" content="A mobile expense and savings tracker. Tap a big button to log a purchase with amount, item and place, create savings pots with goals and record deposits, then view history and export it for Google Sheets. Similar to a budgeting or piggy-bank app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2320;--mute:#6b746f;--line:#e4e2da;--accent:#0f7b5f;--accent-ink:#fff;--spend:#c2492f;--soft:#e6f2ed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121614;--card:#1b211e;--ink:#eef2ef;--mute:#98a39d;--line:#2a322e;--accent:#3fc59a;--accent-ink:#06231a;--spend:#ff8a6d;--soft:#1f2f29}}
+:root[data-theme="dark"]{--bg:#121614;--card:#1b211e;--ink:#eef2ef;--mute:#98a39d;--line:#2a322e;--accent:#3fc59a;--accent-ink:#06231a;--spend:#ff8a6d;--soft:#1f2f29}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:520px;margin-inline:auto;padding:16px 16px 150px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat small{color:var(--mute);display:block;font-size:12px}
+.stat b{font-size:20px}
+.big{font-size:30px;font-weight:700}
+.spend{color:var(--spend)}.save{color:var(--accent)}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{font-weight:600}.item .m{color:var(--mute);font-size:13px}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:14px;padding:14px 16px;font-weight:700;background:var(--accent);color:var(--accent-ink);min-height:48px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.sm{padding:8px 12px;min-height:36px;font-size:14px;border-radius:10px}
+.x{background:none;border:0;color:var(--mute);padding:8px;font-size:15px}
+.x.arm{color:var(--spend);font-weight:700}
+.fab{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;padding:0 16px;pointer-events:none}
+.fab .btn{pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.25);flex:1;max-width:240px}
+.fab .spendbtn{background:var(--spend);color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:14px 0;color:var(--mute);font-weight:600;font-size:14px}
+nav button.on{color:var(--accent)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+.sheet h2{margin:0 0 12px;font-size:19px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input.amt{font-size:28px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:7px 12px;font-size:14px}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.empty{color:var(--mute);text-align:center;padding:18px 0;font-size:14px}
+.acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1}
+textarea{height:140px;font-size:12px;font-family:ui-monospace,monospace}
+.err{color:var(--spend);font-size:13px;min-height:18px;margin-top:6px}
+.thumb{width:44px;height:44px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line)}
+.prev{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px}
+ol.g{padding-left:20px;margin:6px 0 14px}ol.g li{margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px}.chk input{width:auto;padding:0}
+</style>
+</head>
+<body>
+<h1>Pocket Ledger</h1>
+<div class="sub" id="status">Loading…</div>
+<main id="view"></main>
+
+<div class="fab" id="fab">
+  <button class="btn spendbtn" onclick="openExpense()">− Add expense</button>
+  <button class="btn" onclick="openDeposit()">+ Deposit</button>
+</div>
+<nav>
+  <button data-t="home" class="on">Home</button>
+  <button data-t="save">Savings</button>
+  <button data-t="hist">History</button>
+</nav>
+
+<div class="sheet-bg" id="bg"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const CATS=["Food & drinks","Transport","Groceries","Bills","Shopping","Fun","Other"];
+let uid=null,db=null,accs=[],txs=[],tab="home",unsubs=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const peso=n=>"₱"+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const dstr=t=>new Date(t).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+
+/* ---------- storage: private synced db when available, else this device ---------- */
+function lsGet(){try{return JSON.parse(localStorage.getItem("pl")||"{}")}catch(e){return {}}}
+function lsSet(){try{localStorage.setItem("pl",JSON.stringify({accs,txs}))}catch(e){}}
+function colRef(k){return db.collection("data/users/"+uid+(k==="accs"?"":"/lists/tx"))}
+async function add(k,o){
+  if(db&&uid){await colRef(k).add(o);return}
+  o.id="l"+Date.now()+Math.random().toString(36).slice(2,6);(k==="accs"?accs:txs).push(o);lsSet();render();
+}
+async function del(k,id){
+  if(db&&uid){await colRef(k).doc(id).delete();return}
+  if(k==="accs")accs=accs.filter(a=>a.id!==id);else txs=txs.filter(t=>t.id!==id);lsSet();render();
+}
+function setStatus(){$("#status").textContent=db&&uid?"Synced · private to you":"Saved on this device only"}
+(async()=>{
+  const l=lsGet();accs=l.accs||[];txs=l.txs||[];setStatus();render();
+  try{
+    if(!window.claude)return;
+    const u=await claude.use("user");uid=u?await u.id():null;
+    db=await claude.use("db");
+    if(db&&uid){
+      accs=[];txs=[];setStatus();
+      const h=()=>render();
+      unsubs.push(colRef("accs").onSnapshot(s=>{accs=s.docs.map(d=>({id:d.id,...d.data()}));h()},()=>{}));
+      unsubs.push(colRef("tx").onSnapshot(s=>{txs=s.docs.map(d=>({id:d.id,...d.data()}));h()},()=>{}));
+    }
+  }catch(e){db=null}
+})();
+
+/* ---------- derived numbers ---------- */
+const bal=id=>txs.filter(t=>t.type==="deposit"&&t.acc===id).reduce((s,t)=>s+t.amount,0);
+const sorted=()=>[...txs].sort((a,b)=>b.ts-a.ts);
+function sums(){
+  const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+  let today=0,month=0,saved=0;
+  txs.forEach(t=>{if(t.type==="expense"){if(t.ts>=m0)month+=t.amount;if(t.ts>=d0)today+=t.amount}else saved+=t.amount});
+  return{today,month,saved};
+}
+
+/* ---------- rendering ---------- */
+function txRow(t){
+  const isE=t.type==="expense";
+  const title=isE?esc(t.item||"Expense"):"Deposit → "+esc(t.accName||"Savings");
+  const meta=[dstr(t.ts),isE?esc(t.place):esc(t.item),isE?esc(t.cat):""].filter(Boolean).join(" · ");
+  const im=t.img?`<img class="thumb" src="${esc(t.img)}" alt="" onclick="showImg('${esc(t.id)}')">`:"";
+  return `<div class="item row"><div class="row" style="justify-content:flex-start;gap:10px">${im}<div><div class="t">${title}</div><div class="m">${meta}</div></div></div>
+  <div style="text-align:right"><div class="t ${isE?"spend":"save"}">${isE?"−":"+"}${peso(t.amount)}</div>
+  <button class="x" onclick="armDel(this,'tx','${esc(t.id)}')">✕</button></div></div>`;
+}
+function render(){
+  const s=sums(),v=$("#view");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  if(tab==="home"){
+    const recent=sorted().slice(0,6);
+    v.innerHTML=`<div class="card"><small class="sub">Total saved</small><div class="big save">${peso(s.saved)}</div></div>
+    <div class="stats"><div class="stat"><small>Spent today</small><b class="spend">${peso(s.today)}</b></div>
+    <div class="stat"><small>Spent this month</small><b class="spend">${peso(s.month)}</b></div></div>
+    <div class="card"><div class="t" style="font-weight:700;margin-bottom:4px">Recent</div>${recent.length?recent.map(txRow).join(""):'<div class="empty">Nothing yet. Tap “Add expense” when you buy something.</div>'}</div>`;
+  }else if(tab==="save"){
+    v.innerHTML=`<div class="row" style="margin-bottom:10px"><div class="t" style="font-weight:700">Savings profiles</div><button class="btn sm alt" onclick="openAcc()">+ New profile</button></div>`+
+    (accs.length?accs.map(a=>{const b=bal(a.id),p=a.goal>0?Math.min(100,b/a.goal*100):0;
+      return `<div class="card"><div class="row"><div><div class="t" style="font-weight:700">${esc(a.name)}</div>
+      <div class="m" style="color:var(--mute);font-size:13px">${a.goal>0?"Goal "+peso(a.goal):"No goal set"}</div></div>
+      <div class="big save" style="font-size:22px">${peso(b)}</div></div>
+      ${a.goal>0?`<div class="bar"><i style="width:${p}%"></i></div>`:""}
+      <div class="acts"><button class="btn sm" onclick="openDeposit('${esc(a.id)}')">+ Deposit</button>
+      <button class="btn sm alt" onclick="armDel(this,'accs','${esc(a.id)}')">Delete profile</button></div></div>`}).join(""):
+      '<div class="empty">No profiles yet. Create one, like “Emergency fund” or “Trip”.</div>');
+  }else{
+    const all=sorted();
+    v.innerHTML=`<div class="row" style="margin-bottom:10px"><div class="t" style="font-weight:700">All records (${all.length})</div>
+    <button class="btn sm alt" onclick="openExport()">Export to Sheets</button></div>
+    <div class="card">${all.length?all.map(txRow).join(""):'<div class="empty">No records yet.</div>'}</div>`;
+  }
+  $("#fab").style.display=tab==="hist"?"none":"flex";
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();window.scrollTo(0,0)});
+function armDel(btn,k,id){
+  if(btn.dataset.arm){del(k,id);return}
+  btn.dataset.arm=1;btn.classList.add("arm");btn.textContent="Tap again to delete";
+  setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.classList.remove("arm");btn.textContent=k==="accs"?"Delete profile":"✕"}},3000);
+}
+
+/* ---------- sheets (pop-ups) ---------- */
+function open_(html){$("#sheet").innerHTML=html;$("#bg").classList.add("open")}
+function close_(){$("#bg").classList.remove("open")}
+$("#bg").addEventListener("click",e=>{if(e.target.id==="bg")close_()});
+let selCat=CATS[0];
+function openExpense(){
+  selCat=CATS[0];curImg=null;
+  open_(`<h2>New expense</h2>
+  <label>How much?</label><input id="a" class="amt" type="number" inputmode="decimal" placeholder="0.00" step="0.01">
+  <label>What did you buy?</label><input id="i" placeholder="e.g. Iced coffee">
+  <label>Where?</label><input id="p" placeholder="e.g. Starbucks">
+  <label>Photo (optional)</label><input id="ph" type="file" accept="image/*" capture="environment" onchange="pickPhoto(this)" hidden><button class="btn alt" id="cam" style="width:100%" onclick="$('#ph').click()">📷 Take photo</button><div id="pv"></div>
+  <label>Category</label><div class="chips" id="cats">${CATS.map((c,n)=>`<button class="chip${n?"":" on"}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  <div class="err" id="e"></div>
+  <div class="acts"><button class="btn alt" onclick="close_()">Cancel</button><button class="btn" onclick="saveExpense()">Save</button></div>`);
+  document.querySelectorAll("#cats .chip").forEach(c=>c.onclick=()=>{selCat=c.dataset.c;document.querySelectorAll("#cats .chip").forEach(x=>x.classList.toggle("on",x===c))});
+  setTimeout(()=>$("#a").focus(),50);
+}
+async function saveExpense(){
+  const a=parseFloat($("#a").value);
+  if(!(a>0)){$("#e").textContent="Enter an amount greater than zero.";return}
+  const o={type:"expense",amount:a,item:$("#i").value.trim(),place:$("#p").value.trim(),cat:selCat,ts:Date.now()};if(curImg)o.img=curImg;
+  try{await add("tx",o);close_()}catch(e){$("#e").textContent="Couldn’t save. Please try again."}
+}
+function openDeposit(pre){
+  if(!accs.length){openAcc(true);return}
+  open_(`<h2>Deposit to savings</h2>
+  <label>Savings profile</label><select id="s">${accs.map(a=>`<option value="${esc(a.id)}"${a.id===pre?" selected":""}>${esc(a.name)}</option>`).join("")}</select>
+  <label>How much?</label><input id="a" class="amt" type="number" inputmode="decimal" placeholder="0.00" step="0.01">
+  <label>Note (optional)</label><input id="n" placeholder="e.g. Salary, allowance">
+  <div class="err" id="e"></div>
+  <div class="acts"><button class="btn alt" onclick="close_()">Cancel</button><button class="btn" onclick="saveDeposit()">Save</button></div>`);
+  setTimeout(()=>$("#a").focus(),50);
+}
+async function saveDeposit(){
+  const a=parseFloat($("#a").value),sel=$("#s"),id=sel.value;
+  if(!(a>0)){$("#e").textContent="Enter an amount greater than zero.";return}
+  const o={type:"deposit",amount:a,acc:id,accName:sel.options[sel.selectedIndex].text,item:$("#n").value.trim(),ts:Date.now()};
+  try{await add("tx",o);close_()}catch(e){$("#e").textContent="Couldn’t save. Please try again."}
+}
+function openAcc(thenDeposit){
+  open_(`<h2>New savings profile</h2>
+  ${thenDeposit?'<div class="sub">Create a profile first, then you can deposit into it.</div>':""}
+  <label>Name</label><input id="n" placeholder="e.g. Emergency fund">
+  <label>Goal amount (optional)</label><input id="g" type="number" inputmode="decimal" placeholder="0.00">
+  <div class="err" id="e"></div>
+  <div class="acts"><button class="btn alt" onclick="close_()">Cancel</button><button class="btn" onclick="saveAcc(${thenDeposit?"true":"false"})">Create</button></div>`);
+  setTimeout(()=>$("#n").focus(),50);
+}
+async function saveAcc(then){
+  const n=$("#n").value.trim();
+  if(!n){$("#e").textContent="Give the profile a name.";return}
+  try{await add("accs",{name:n,goal:parseFloat($("#g").value)||0,ts:Date.now()});close_();if(then)setTimeout(()=>openDeposit(),400)}
+  catch(e){$("#e").textContent="Couldn’t save. Please try again."}
+}
+
+/* ---------- photos ---------- */
+let curImg=null;
+function pickPhoto(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const fr=new FileReader();
+  fr.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      let q=.6,d=c.toDataURL("image/jpeg",q);
+      while(d.length>150000&&q>.2){q-=.1;d=c.toDataURL("image/jpeg",q)}
+      curImg=d;$("#cam").textContent="📷 Retake photo";$("#pv").innerHTML=`<img class="prev" src="${d}" alt="">`;$("#e").textContent="";
+    };
+    im.onerror=()=>{$("#e").textContent="Couldn’t read that photo. Try a different one."};
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(f);
+}
+function showImg(id){
+  const t=txs.find(x=>x.id===id);if(!t||!t.img)return;
+  open_(`<img src="${esc(t.img)}" alt="" style="width:100%;border-radius:12px"><div class="m" style="margin:8px 0;color:var(--mute)">${esc(t.item||"")} ${t.place?"· "+esc(t.place):""}</div><div class="acts"><button class="btn alt" onclick="close_()">Close</button></div>`);
+}
+
+/* ---------- export for Google Sheets ---------- */
+function lastExp(){try{return +localStorage.getItem("pl_last")||0}catch(e){return 0}}
+function pickList(){const o=$("#onlynew");return [...txs].filter(t=>!(o&&o.checked)||t.ts>lastExp()).sort((a,b)=>a.ts-b.ts)}
+function markExported(){const l=pickList();if(l.length){try{localStorage.setItem("pl_last",Math.max(...l.map(t=>t.ts)))}catch(e){}}}
+function fillTsv(){$("#tsv").value=rows().map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n")}
+function openGuide(){
+  open_(`<h2>Connect to Google Sheets</h2>
+  <div class="sub">Pocket Ledger can’t write into Google Sheets by itself, so you move records over with a quick copy and paste. It takes about a minute.</div>
+  <b>One-time setup</b>
+  <ol class="g">
+  <li>Open <b>sheets.google.com</b> (or the Google Sheets app) and sign in with your Google account.</li>
+  <li>Tap <b>+</b> (or <b>Blank spreadsheet</b>) and name it “Pocket Ledger”.</li>
+  <li>Come back here: <b>History → Export to Sheets</b>. Keep <b>Include header row</b> ticked and untick <b>Only records not exported yet</b>. Tap <b>Copy</b>.</li>
+  <li>In your sheet, tap cell <b>A1</b>, then long-press and choose <b>Paste</b> (on a computer, press Ctrl+V). Your records fill the columns.</li>
+  <li>Optional: select the Amount column and choose <b>Format → Number → Currency</b>.</li>
+  </ol>
+  <b>Each time you want to update it</b>
+  <ol class="g" start="6">
+  <li>Open <b>Export to Sheets</b> again. Tick <b>Only records not exported yet</b> and untick <b>Include header row</b>. Tap <b>Copy</b>.</li>
+  <li>In your sheet, tap the first empty cell in column <b>A</b> below your data and paste.</li>
+  </ol>
+  <b>Prefer a file?</b>
+  <ol class="g">
+  <li>Tap <b>Download CSV</b> in the export screen.</li>
+  <li>In Google Sheets choose <b>File → Import → Upload</b>, pick the file, set <b>Import location</b> to <b>Append to current sheet</b>, then tap <b>Import data</b>.</li>
+  </ol>
+  <div class="sub">Photos stay in the app. The sheet only gets “Yes” in the Photo column for records that have one.</div>
+  <div class="acts"><button class="btn alt" onclick="openExport()">Back</button><button class="btn" onclick="close_()">Done</button></div>`);
+}
+function rows(){
+  const h=["Date","Time","Type","Amount","Item / Note","Place","Category","Savings profile","Photo"];
+  const r=pickList().map(t=>{const d=new Date(t.ts);
+    return [d.toLocaleDateString("en-CA"),d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),t.type==="expense"?"Expense":"Deposit",t.amount,t.item||"",t.place||"",t.cat||"",t.accName||"",t.img?"Yes":""]});
+  const hd=$("#hdr");return hd&&!hd.checked?r:[h,...r];
+}
+const csvCell=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function openExport(){
+  const tsv=rows().map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
+  open_(`<h2>Export to Google Sheets</h2>
+  <div class="sub">Tap Copy, open your Google Sheet, tap a cell and paste.</div>
+  <label class="chk"><input type="checkbox" id="onlynew" onchange="fillTsv()"> Only records not exported yet</label>
+  <label class="chk"><input type="checkbox" id="hdr" onchange="fillTsv()"> Include header row</label>
+  <textarea id="tsv" readonly></textarea><div class="err" id="e"></div>
+  <div class="acts"><button class="btn" onclick="copyTsv()">Copy</button><button class="btn alt" onclick="dlCsv()">Download CSV</button></div>
+  <div class="acts"><button class="btn alt" onclick="openGuide()">Step-by-step guide</button><button class="btn alt" onclick="close_()">Close</button></div>`);
+  $("#onlynew").checked=lastExp()>0;$("#hdr").checked=lastExp()===0;fillTsv();
+}
+async function copyTsv(){
+  const t=$("#tsv");t.select();markExported();
+  try{await navigator.clipboard.writeText(t.value);$("#e").style.color="var(--accent)";$("#e").textContent="Copied!"}
+  catch(e){try{document.execCommand("copy");$("#e").style.color="var(--accent)";$("#e").textContent="Copied!"}catch(x){$("#e").textContent="Select the text above and copy it manually."}}
+}
+async function dlCsv(){
+  const csv=rows().map(r=>r.map(csvCell).join(",")).join("\n");
+  try{const d=await claude.use("downloads");if(!d)throw 0;await d.save({filename:"pocket-ledger.csv",data:csv});$("#e").style.color="var(--accent)";$("#e").textContent="Saved.";markExported()}
+  catch(e){$("#e").textContent="Download isn’t available here. Use Copy instead."}
+}
+</script>
+</body>
+</html>
